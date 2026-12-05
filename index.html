@@ -52,6 +52,27 @@
     h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.02; letter-spacing: -.045em; }
     .slogan { margin: 12px 0 0; color: var(--orange); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 900; }
     .intro { margin: 9px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+    .season-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      margin: 8px auto 22px; padding: 13px 20px; max-width: 860px;
+      border: 1px solid rgba(242,138,22,.24); border-left: 5px solid var(--orange);
+      border-radius: 14px; background: linear-gradient(100deg, #fff4d9, #fffaf2 62%, #fff0e8);
+      box-shadow: 0 8px 24px rgba(49,39,23,.06);
+    }
+    .season-copy { min-width: 0; }
+    .season-kicker {
+      margin: 0 0 3px; color: #b83b2d; font-size: .68rem;
+      font-weight: 850; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .season-message { margin: 0; color: var(--ink); font-size: clamp(.95rem, 2vw, 1.12rem); font-weight: 800; line-height: 1.35; }
+    .season-message strong { color: #d65b19; }
+    .clocks { display: flex; flex: 0 0 auto; gap: 9px; }
+    .clock {
+      min-width: 106px; padding: 7px 10px; border: 1px solid rgba(238,229,216,.95);
+      border-radius: 10px; background: rgba(255,255,255,.82); text-align: center;
+    }
+    .clock-label { display: block; color: var(--muted); font-size: .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .clock-time { display: block; margin-top: 2px; color: var(--ink); font-size: 1.12rem; font-weight: 850; font-variant-numeric: tabular-nums; }
     main { padding: 20px 0 54px; }
     .player-card {
       max-width: 720px; margin: 0 auto; padding: clamp(24px, 5vw, 42px);
@@ -97,6 +118,9 @@
       .brand img { width: min(290px, 78vw); }
       .brand-copy { max-width: 100%; }
       .eyebrow { margin-top: 2px; }
+      .season-banner { flex-direction: column; align-items: stretch; gap: 10px; margin: 8px auto 16px; padding: 12px 14px; text-align: center; }
+      .clocks { justify-content: center; }
+      .clock { min-width: 0; flex: 1; }
       main { padding-top: 12px; }
       .player-card { border-radius: 20px; }
     }
@@ -115,6 +139,23 @@
       </div>
     </div>
   </header>
+
+  <section class="season-banner wrap" aria-label="Especial de Navidad y relojes">
+    <div class="season-copy">
+      <p class="season-kicker">Especial de Navidad y fin de año</p>
+      <p class="season-message">Esta Navidad, la música de fin de año <strong>suena por MG Radio Latina.</strong></p>
+    </div>
+    <div class="clocks" aria-label="Hora local">
+      <div class="clock">
+        <span class="clock-label">Venezuela</span>
+        <time class="clock-time" id="time-venezuela">--:--:--</time>
+      </div>
+      <div class="clock">
+        <span class="clock-label">España</span>
+        <time class="clock-time" id="time-spain">--:--:--</time>
+      </div>
+    </div>
+  </section>
 
   <main class="wrap">
     <section class="player-card" aria-label="Reproductor de MG Radio Latina">
@@ -142,6 +183,20 @@
   </main>
 
   <footer class="wrap">© <span id="year"></span> <strong>MG Radio Latina</strong> · ¡Suena sabroso!</footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function updateStationClocks() {
+      const now = new Date();
+      const formatTime = (zone) => new Intl.DateTimeFormat('es-ES', {
+        timeZone: zone, hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hourCycle: 'h23'
+      }).format(now);
+      document.getElementById('time-venezuela').textContent = formatTime('America/Caracas');
+      document.getElementById('time-spain').textContent = formatTime('Europe/Madrid');
+    }
+    updateStationClocks();
+    setInterval(updateStationClocks, 1000);
+  </script>
 </body>
 </html>
