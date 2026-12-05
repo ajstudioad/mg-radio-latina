@@ -43,7 +43,7 @@
       display: flex; align-items: center; justify-content: center;
       gap: 26px; text-align: left;
     }
-    .brand img { display: block; width: min(310px, 42vw); height: auto; object-fit: contain; }
+    .brand img { display: block; width: min(205px, 30vw); height: auto; object-fit: contain; }
     .brand-copy { max-width: 430px; }
     .eyebrow {
       margin: 0 0 8px; color: var(--red); font-size: .76rem;
@@ -59,23 +59,39 @@
       border-radius: 14px; background: linear-gradient(100deg, #fff4d9, #fffaf2 62%, #fff0e8);
       box-shadow: 0 8px 24px rgba(49,39,23,.06);
     }
-    .season-copy { min-width: 0; }
+    .season-copy { min-width: 0; flex: 1 1 auto; }
     .season-kicker {
-      margin: 0 0 3px; color: #b83b2d; font-size: .68rem;
+      display: flex; align-items: center; gap: 7px;
+      margin: 0 0 5px; color: #b83b2d; font-size: .68rem;
       font-weight: 850; letter-spacing: .14em; text-transform: uppercase;
     }
-    .season-message { margin: 0; color: var(--ink); font-size: clamp(.95rem, 2vw, 1.12rem); font-weight: 800; line-height: 1.35; }
+    .season-kicker::before { content: "✦"; color: #d99a21; font-size: .95rem; }
+    .season-message {
+      margin: 0; color: var(--ink); font-size: clamp(.95rem, 2vw, 1.12rem);
+      font-weight: 800; line-height: 1.35; min-height: 1.5em;
+      transition: opacity .35s ease, transform .35s ease;
+    }
     .season-message strong { color: #d65b19; }
-    .clocks { display: flex; flex: 0 0 auto; gap: 9px; }
+    .season-message.changing { opacity: 0; transform: translateY(5px); }
+    .season-decor { display: inline-flex; gap: 8px; margin-top: 7px; color: #bd4b36; font-size: .9rem; }
+    .season-decor span:nth-child(2) { color: #27834c; }
+    .season-decor span:nth-child(3) { color: #d99a21; }
+    .clock-group { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 0 0 auto; }
+.clocks-heading { margin: 0; color: #b83b2d; font-size: .66rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.clocks { display: flex; gap: 9px; }
     .clock {
       min-width: 106px; padding: 7px 10px; border: 1px solid rgba(238,229,216,.95);
       border-radius: 10px; background: rgba(255,255,255,.82); text-align: center;
     }
     .clock-label { display: block; color: var(--muted); font-size: .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .clock-time { display: block; margin-top: 2px; color: var(--ink); font-size: 1.12rem; font-weight: 850; font-variant-numeric: tabular-nums; }
-    main { padding: 20px 0 54px; }
+    main { padding: 8px 0 54px; }
+    .radio-layout {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+      align-items: start; gap: 22px; max-width: 1000px; margin: 0 auto;
+    }
     .player-card {
-      max-width: 720px; margin: 0 auto; padding: clamp(24px, 5vw, 42px);
+      max-width: none; width: 100%; margin: 0; padding: clamp(20px, 3vw, 30px);
       border: 1px solid rgba(238,229,216,.9); border-radius: 26px;
       background: rgba(255,255,255,.92); box-shadow: var(--shadow);
       text-align: center;
@@ -90,7 +106,7 @@
     h2 { margin: 22px 0 6px; font-size: clamp(1.55rem, 4vw, 2.15rem); letter-spacing: -.025em; }
     .sub { margin: 0 auto 24px; max-width: 480px; color: var(--muted); line-height: 1.6; }
     .audio-shell {
-      padding: 18px; border-radius: 18px;
+      padding: 14px; border-radius: 18px;
       background: linear-gradient(135deg, #17243b, #263752);
       box-shadow: 0 12px 24px rgba(23,36,59,.18);
     }
@@ -110,19 +126,54 @@
       color: #475467; background: #fffdf9; font-size: .86rem; font-weight: 650;
     }
     .note { margin: 24px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+
+    .content-section { max-width: 1000px; margin: 24px auto 0; }
+    .radio-side .content-section { margin: 0 0 18px; }
+    .radio-side .section-heading { font-size: 1.28rem; }
+    .radio-side .section-intro { margin-bottom: 12px; font-size: .88rem; }
+    .history-grid { grid-template-columns: 1fr; gap: 9px; }
+    .radio-side .track-card { padding: 9px; gap: 10px; }
+    .radio-side .track-card img, .radio-side .cover-placeholder { width: 54px; height: 54px; flex-basis: 54px; }
+    .section-heading { margin: 0 0 6px; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -.025em; }
+    .section-intro { margin: 0 0 18px; color: var(--muted); line-height: 1.55; }
+    .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .track-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.9); box-shadow: 0 7px 20px rgba(49,39,23,.045); }
+    .track-card img, .cover-placeholder { width: 66px; height: 66px; flex: 0 0 66px; border-radius: 9px; object-fit: cover; background: linear-gradient(135deg, #17243b, #f28a16); }
+    .cover-placeholder { display: grid; place-items: center; color: white; font-size: 1.45rem; font-weight: 900; }
+    .track-copy { min-width: 0; }
+    .track-title { margin: 0; color: var(--ink); font-size: .92rem; font-weight: 850; line-height: 1.35; overflow-wrap: anywhere; }
+    .track-meta { margin: 4px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+    .history-status { margin: 12px 0 0; color: var(--muted); font-size: .82rem; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .review-card { padding: 19px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: 0 8px 24px rgba(49,39,23,.05); }
+    .review-tag { margin: 0 0 8px; color: #c64a27; font-size: .68rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .review-card h3 { margin: 0 0 8px; font-size: 1.03rem; line-height: 1.35; }
+    .review-card p:last-child { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    @media (max-width: 850px) {
+      .radio-layout { grid-template-columns: 1fr; gap: 24px; }
+      .radio-side { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .radio-side .content-section { margin: 0; }
+    }
+    @media (max-width: 600px) {
+      .radio-side { grid-template-columns: 1fr; }
+      .review-grid { grid-template-columns: 1fr; }
+    }
+    
     footer { padding: 0 0 28px; color: #89909c; text-align: center; font-size: .82rem; }
     footer strong { color: var(--ink); }
     @media (max-width: 650px) {
       header { padding-top: 18px; }
       .brand { flex-direction: column; gap: 10px; text-align: center; }
-      .brand img { width: min(290px, 78vw); }
+      .brand img { width: min(220px, 58vw); }
       .brand-copy { max-width: 100%; }
       .eyebrow { margin-top: 2px; }
       .season-banner { flex-direction: column; align-items: stretch; gap: 10px; margin: 8px auto 16px; padding: 12px 14px; text-align: center; }
+      .clock-group { align-items: center; }
       .clocks { justify-content: center; }
       .clock { min-width: 0; flex: 1; }
       main { padding-top: 12px; }
       .player-card { border-radius: 20px; }
+      .content-section { margin-top: 28px; }
     }
   </style>
 </head>
@@ -140,51 +191,122 @@
     </div>
   </header>
 
-  <section class="season-banner wrap" aria-label="Especial de Navidad y relojes">
+  <section class="season-banner wrap" aria-label="Mensajes especiales de Navidad y relojes">
     <div class="season-copy">
       <p class="season-kicker">Especial de Navidad y fin de año</p>
-      <p class="season-message">Esta Navidad, la música de fin de año <strong>suena por MG Radio Latina.</strong></p>
+      <p class="season-message" id="season-message" aria-live="polite">Esta Navidad, la música de fin de año <strong>suena por MG Radio Latina.</strong></p>
+      <div class="season-decor" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span></div>
     </div>
-    <div class="clocks" aria-label="Hora local">
-      <div class="clock">
-        <span class="clock-label">Venezuela</span>
-        <time class="clock-time" id="time-venezuela">--:--:--</time>
-      </div>
-      <div class="clock">
-        <span class="clock-label">España</span>
-        <time class="clock-time" id="time-spain">--:--:--</time>
+    <div class="clock-group" aria-label="Hora en Venezuela y España">
+      <p class="clocks-heading">Hora:</p>
+      <div class="clocks">
+        <div class="clock">
+          <span class="clock-label">Venezuela</span>
+          <time class="clock-time" id="time-venezuela">--:--:--</time>
+        </div>
+        <div class="clock">
+          <span class="clock-label">España</span>
+          <time class="clock-time" id="time-spain">--:--:--</time>
+        </div>
       </div>
     </div>
   </section>
 
   <main class="wrap">
-    <section class="player-card" aria-label="Reproductor de MG Radio Latina">
-      <div class="live"><span class="live-dot"></span> EN DIRECTO</div>
-      <h2>Escucha MG Radio Latina</h2>
-      <p class="sub">Dale al play y disfruta del sabor de nuestra música.</p>
-      <div class="audio-shell">
-        <audio controls preload="none" playsinline>
-          <source src="https://mpc.myradiostream.eu/stream/mgradiolatina" type="audio/mpeg">
-          Tu navegador no admite la reproducción de audio.
-        </audio>
-        <div class="station-line">
-          <span>MG Radio Latina</span>
-          <span>¡Suena sabroso!</span>
+    <div class="radio-layout">
+      <section class="player-card" aria-label="Reproductor de MG Radio Latina">
+        <div class="live"><span class="live-dot"></span> EN DIRECTO</div>
+        <h2>Escucha MG Radio Latina</h2>
+        <p class="sub">Dale al play y disfruta del sabor de nuestra música.</p>
+        <div class="audio-shell">
+          <audio controls preload="none" playsinline>
+            <source src="https://mpc.myradiostream.eu/stream/mgradiolatina" type="audio/mpeg">
+            Tu navegador no admite la reproducción de audio.
+          </audio>
+          <div class="station-line">
+            <span>MG Radio Latina</span>
+            <span>¡Suena sabroso!</span>
+          </div>
         </div>
+        <div class="genres" aria-label="Estilos musicales">
+          <span class="genre">Salsa</span>
+          <span class="genre">Merengue</span>
+          <span class="genre">Música venezolana</span>
+          <span class="genre">Ritmos tropicales</span>
+        </div>
+        <p class="note">Una emisora del Circuito MG de Venezuela.</p>
+      </section>
+
+      <aside class="radio-side">
+        <section class="content-section" aria-labelledby="now-playing-heading">
+          <h2 class="section-heading" id="now-playing-heading">Ahora suena</h2>
+          <p class="section-intro">La música que está sonando en MG Radio Latina.</p>
+          <div class="track-card" id="current-track">
+            <div class="cover-placeholder" aria-hidden="true">MG</div>
+            <div class="track-copy">
+              <p class="track-title" id="current-title">Conectando con la emisora…</p>
+              <p class="track-meta" id="current-meta">Información musical en directo</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="history-heading">
+          <h2 class="section-heading" id="history-heading">Lo que ha sonado</h2>
+          <p class="section-intro">Historial de reproducción con las carátulas disponibles.</p>
+          <div class="history-grid" id="history-list">
+            <div class="track-card"><div class="cover-placeholder" aria-hidden="true">MG</div><div class="track-copy"><p class="track-title">Cargando historial…</p></div></div>
+          </div>
+          <p class="history-status" id="history-status" aria-live="polite"></p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="content-section" aria-labelledby="reviews-heading">
+      <h2 class="section-heading" id="reviews-heading">El rincón de la música latina</h2>
+      <p class="section-intro">Historias, voces y canciones que forman parte de nuestra memoria musical.</p>
+      <div class="review-grid">
+        <article class="review-card">
+          <p class="review-tag">Salsa · Una voz inolvidable</p>
+          <h3>Celia Cruz: energía que no envejece</h3>
+          <p>Su manera de interpretar convirtió cada canción en una celebración. Una voz poderosa, llena de personalidad, que sigue invitando a cantar y bailar.</p>
+        </article>
+        <article class="review-card">
+          <p class="review-tag">Salsa · Sabor venezolano</p>
+          <h3>Oscar D’León: el bajo también canta</h3>
+          <p>Con ritmo, carisma y una presencia escénica inconfundible, ayudó a llevar el sonido salsero venezolano a escenarios de todo el mundo.</p>
+        </article>
+        <article class="review-card">
+          <p class="review-tag">Música venezolana · Tradición</p>
+          <h3>La gaita: sonido de Navidad</h3>
+          <p>Entre furros, tamboras y voces corales, la gaita reúne recuerdos familiares y espíritu festivo. Es uno de los sonidos que anuncian la Navidad venezolana.</p>
+        </article>
       </div>
-      <div class="genres" aria-label="Estilos musicales">
-        <span class="genre">Salsa</span>
-        <span class="genre">Merengue</span>
-        <span class="genre">Música venezolana</span>
-        <span class="genre">Ritmos tropicales</span>
-      </div>
-      <p class="note">Una emisora del Circuito MG de Venezuela.</p>
     </section>
   </main>
 
   <footer class="wrap">© <span id="year"></span> <strong>MG Radio Latina</strong> · ¡Suena sabroso!</footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mensajes rotativos del especial navideño: cambian suavemente sin mover los relojes.
+    const seasonMessages = [
+      'Esta Navidad, la música de fin de año <strong>suena por MG Radio Latina.</strong>',
+      'Que la alegría de la Navidad se acompañe con <strong>el sabor de nuestra música latina.</strong>',
+      'Despidamos el año con salsa, merengue y <strong>ritmo para celebrar.</strong>',
+      'Desde Venezuela para el mundo: <strong>¡una Navidad llena de música y sabor!</strong>'
+    ];
+    const seasonMessage = document.getElementById('season-message');
+    let seasonIndex = 0;
+    if (seasonMessage) {
+      window.setInterval(() => {
+        seasonMessage.classList.add('changing');
+        window.setTimeout(() => {
+          seasonIndex = (seasonIndex + 1) % seasonMessages.length;
+          seasonMessage.innerHTML = seasonMessages[seasonIndex];
+          seasonMessage.classList.remove('changing');
+        }, 350);
+      }, 5500);
+    }
 
     function updateStationClocks() {
       const now = new Date();
@@ -197,6 +319,121 @@
     }
     updateStationClocks();
     setInterval(updateStationClocks, 1000);
+
+    const statsUrl = 'https://mpc.myradiostream.eu:2020/json/stream/mgradiolatina';
+    const historyList = document.getElementById('history-list');
+    const historyStatus = document.getElementById('history-status');
+    let currentTitle = document.getElementById('current-title');
+    let currentMeta = document.getElementById('current-meta');
+    let currentTrack = document.getElementById('current-track');
+
+    function isNonMusicItem(value) {
+      return /\b(sweeper|sweepers|jingle|spot|cuña|cuna|promo|promocional|identificaci[oó]n)\b/i.test(value || '');
+    }
+
+    function splitTrack(value) {
+      const text = String(value || '').trim();
+      const parts = text.split(/\s[-–—]\s/);
+      if (parts.length >= 2) {
+        return { artist: parts[0].trim(), title: parts.slice(1).join(' - ').trim() };
+      }
+      return { artist: 'MG Radio Latina', title: text || 'Información no disponible' };
+    }
+
+    function makeTrackCard(track, cover, current) {
+      const card = document.createElement('article');
+      card.className = 'track-card';
+
+      if (cover && /^https?:\/\//i.test(cover)) {
+        const img = document.createElement('img');
+        img.src = cover;
+        img.alt = 'Carátula de ' + track.title;
+        img.loading = 'lazy';
+        img.onerror = () => {
+          const placeholder = document.createElement('div');
+          placeholder.className = 'cover-placeholder';
+          placeholder.setAttribute('aria-hidden', 'true');
+          placeholder.textContent = 'MG';
+          img.replaceWith(placeholder);
+        };
+        card.appendChild(img);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'cover-placeholder';
+        placeholder.setAttribute('aria-hidden', 'true');
+        placeholder.textContent = 'MG';
+        card.appendChild(placeholder);
+      }
+
+      const copy = document.createElement('div');
+      copy.className = 'track-copy';
+      const title = document.createElement('p');
+      title.className = 'track-title';
+      if (current) title.id = 'current-title';
+      title.textContent = track.title;
+      const meta = document.createElement('p');
+      meta.className = 'track-meta';
+      if (current) meta.id = 'current-meta';
+      meta.textContent = track.artist;
+      copy.append(title, meta);
+      card.appendChild(copy);
+      return card;
+    }
+
+    async function updateMusicInfo() {
+      try {
+        const response = await fetch(statsUrl, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+
+        const nowPlaying = String(data.nowplaying || '').trim();
+        if (nowPlaying) {
+          const current = splitTrack(nowPlaying);
+          currentTitle.textContent = current.title;
+          currentMeta.textContent = current.artist;
+          const cover = String(data.coverart || '');
+          const replacement = makeTrackCard(current, cover, true);
+          replacement.id = 'current-track';
+          currentTrack.replaceWith(replacement);
+          currentTrack = replacement;
+          currentTitle = replacement.querySelector('#current-title');
+          currentMeta = replacement.querySelector('#current-meta');
+        }
+
+        const tracks = Array.isArray(data.trackhistory) ? data.trackhistory : [];
+        const coverKey = Object.keys(data).find(key => /cover|artwork|history.*image|image.*history/i.test(key) && Array.isArray(data[key]));
+        const covers = coverKey ? data[coverKey] : []; 
+        historyList.replaceChildren();
+
+        const visibleTracks = tracks
+          .map((item, index) => ({ item: String(item || '').trim(), index }))
+          .filter(entry => entry.item && !isNonMusicItem(entry.item))
+          .slice(0, 8);
+
+        visibleTracks.forEach(entry => {
+          const track = splitTrack(entry.item);
+          const cover = String(covers[entry.index] || '');
+          historyList.appendChild(makeTrackCard(track, cover, false));
+        });
+
+        if (!visibleTracks.length) {
+          const empty = document.createElement('p');
+          empty.className = 'history-status';
+          empty.textContent = 'El historial musical aparecerá aquí cuando haya canciones registradas.';
+          historyList.appendChild(empty);
+        }
+        historyStatus.textContent = 'Datos de reproducción actualizados desde la emisora.';
+      } catch (error) {
+        historyStatus.textContent = 'No se pudo consultar el historial automáticamente. La emisión continúa disponible en el reproductor.';
+        if (currentTitle.textContent === 'Conectando con la emisora…') {
+          currentTitle.textContent = 'MG Radio Latina en directo';
+          currentMeta.textContent = 'La información de canciones se está intentando actualizar.';
+        }
+      }
+    }
+
+    updateMusicInfo();
+    setInterval(updateMusicInfo, 30000);
   </script>
 </body>
 </html>
