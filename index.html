@@ -249,7 +249,7 @@
         <h2>Escucha MG Radio Latina</h2>
         <p class="sub">Dale al play y disfruta del sabor de nuestra música.</p>
         <div class="audio-shell">
-          <audio controls preload="none" playsinline>
+          <audio id="mg-latina-audio" controls preload="none" playsinline crossorigin="anonymous">
             <source src="https://mpc.myradiostream.eu/stream/mgradiolatina" type="audio/mpeg">
             Tu navegador no admite la reproducción de audio.
           </audio>
@@ -258,10 +258,10 @@
             <span>¡Suena sabroso!</span>
           </div>
         </div>
-        <div class="latina-vu-wrap" aria-label="Vúmetros estéreo animados">
+        <div class="latina-vu-wrap" aria-label="Vúmetros estéreo que analizan el audio">
           <div class="latina-vu-channel"><span class="latina-vu-label">L</span><div class="latina-vu-bars" id="latina-vu-left"></div></div>
           <div class="latina-vu-channel"><span class="latina-vu-label">R</span><div class="latina-vu-bars" id="latina-vu-right"></div></div>
-          <span class="latina-vu-caption">VU · ESTÉREO</span>
+          <span class="latina-vu-caption" id="latina-vu-status" aria-live="polite">VU · ESTÉREO</span>
         </div>
         <div class="genres" aria-label="Estilos musicales">
           <span class="genre">Salsa</span>
@@ -563,8 +563,9 @@
     updateMusicInfo();
     setInterval(updateMusicInfo, 20000);
 
-    // Vúmetros visuales suavizados, como los de MG Radio Online.
-    // Son una animación decorativa y no una medición eléctrica del stream.
+    // Vúmetro real: analiza la señal que reproduce el elemento <audio>.
+    // Requiere que el servidor del streaming permita CORS. Si no lo permite,
+    // se conserva la reproducción normal y el indicador queda apagado.
     function buildVuBars(id, count = 22) {
       const container = document.getElementById(id);
       if (!container) return [];
@@ -577,21 +578,136 @@
       }
       return bars;
     }
+
     const vuLeft = buildVuBars('latina-vu-left');
     const vuRight = buildVuBars('latina-vu-right');
-    let vuLevelLeft = 8;
-    let vuLevelRight = 10;
-    function animateVu() {
-      [vuLeft, vuRight].forEach((bars, channel) => {
-        let level = channel === 0 ? vuLevelLeft : vuLevelRight;
-        level += Math.round((Math.random() * 8) - 4);
-        level = Math.max(3, Math.min(21, level));
-        if (channel === 0) vuLevelLeft = level; else vuLevelRight = level;
-        bars.forEach((bar, index) => bar.classList.toggle('on', index < level));
+    const vuAudio = document.getElementById('mg-latina-audio');
+    const vuStatus = document.getElementById('latina-vu-status');
+    let vuAudioContext = null;
+    let vuLeftAnalyser = null;
+    let vuRightAnalyser = null;
+    let vuAnimationFrame = 0;
+    let vuSource = null;
+    let vuDataLeft = null;
+    let vuDataRight = null;
+    let vuCorsFallbackUsed = false;
+
+    function clearVuBars() {
+      [vuLeft, vuRight].forEach(bars => {
+        bars.forEach(bar => bar.classList.remove('on'));
       });
     }
-    animateVu();
-    setInterval(animateVu, 190);
+
+    function setVuStatus(message) {
+      if (vuStatus) vuStatus.textContent = message;
+    }
+
+    function stopRealVu() {
+      if (vuAnimationFrame) cancelAnimationFrame(vuAnimationFrame);
+      vuAnimationFrame = 0;
+      clearVuBars();
+    }
+
+    function createVuAnalyser() {
+      if (!vuAudio || vuSource) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        setVuStatus('VU NO DISPONIBLE');
+        return;
+      }
+
+      try {
+        vuAudioContext = new AudioContextClass();
+        vuSource = vuAudioContext.createMediaElementSource(vuAudio);
+        const splitter = vuAudioContext.createChannelSplitter(2);
+        vuLeftAnalyser = vuAudioContext.createAnalyser();
+        vuRightAnalyser = vuAudioContext.createAnalyser();
+        vuLeftAnalyser.fftSize = 1024;
+        vuRightAnalyser.fftSize = 1024;
+        vuLeftAnalyser.smoothingTimeConstant = 0.72;
+        vuRightAnalyser.smoothingTimeConstant = 0.72;
+
+        vuSource.connect(vuAudioContext.destination);
+        vuSource.connect(splitter);
+        splitter.connect(vuLeftAnalyser, 0);
+        splitter.connect(vuRightAnalyser, 1);
+
+        vuDataLeft = new Uint8Array(vuLeftAnalyser.fftSize);
+        vuDataRight = new Uint8Array(vuRightAnalyser.fftSize);
+      } catch (error) {
+        setVuStatus('VU NO DISPONIBLE');
+        stopRealVu();
+      }
+    }
+
+    function calculateVuLevel(analyser, data) {
+      analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) {
+        const sample = (data[i] - 128) / 128;
+        sum += sample * sample;
+      }
+      const rms = Math.sqrt(sum / data.length);
+      // Umbral y escala suavizada para una lectura visual estable.
+      if (rms < 0.008) return 0;
+      const scaled = (20 * Math.log10(rms) + 48) / 48;
+      return Math.max(0, Math.min(22, Math.round(scaled * 22)));
+    }
+
+    function paintVu(bars, level) {
+      bars.forEach((bar, index) => bar.classList.toggle('on', index < level));
+    }
+
+    function animateRealVu() {
+      if (!vuAudio || vuAudio.paused || vuAudio.ended ||
+          !vuLeftAnalyser || !vuRightAnalyser) {
+        stopRealVu();
+        return;
+      }
+
+      const leftLevel = calculateVuLevel(vuLeftAnalyser, vuDataLeft);
+      const rightLevel = calculateVuLevel(vuRightAnalyser, vuDataRight);
+      paintVu(vuLeft, leftLevel);
+      paintVu(vuRight, rightLevel);
+      vuAnimationFrame = requestAnimationFrame(animateRealVu);
+    }
+
+    async function startRealVu() {
+      if (!vuAudio) return;
+      createVuAnalyser();
+      if (!vuAudioContext || !vuLeftAnalyser || !vuRightAnalyser) return;
+
+      try {
+        if (vuAudioContext.state === 'suspended') {
+          await vuAudioContext.resume();
+        }
+        setVuStatus('VU · ESTÉREO REAL');
+        stopRealVu();
+        vuAnimationFrame = requestAnimationFrame(animateRealVu);
+      } catch (error) {
+        setVuStatus('VU NO DISPONIBLE');
+        stopRealVu();
+      }
+    }
+
+    if (vuAudio) {
+      vuAudio.addEventListener('play', startRealVu);
+      vuAudio.addEventListener('playing', startRealVu);
+      vuAudio.addEventListener('pause', stopRealVu);
+      vuAudio.addEventListener('ended', stopRealVu);
+      vuAudio.addEventListener('emptied', stopRealVu);
+
+      // Si el servidor rechaza la carga CORS, quitamos el modo CORS para
+      // recuperar la escucha normal. En ese caso no se simula el VU.
+      vuAudio.addEventListener('error', () => {
+        if (vuCorsFallbackUsed || !vuAudio.crossOrigin) return;
+        vuCorsFallbackUsed = true;
+        stopRealVu();
+        setVuStatus('VU NO DISPONIBLE · CORS');
+        vuAudio.removeAttribute('crossorigin');
+        vuAudio.load();
+      });
+    }
 
     // Reseñas breves que van rotando para que la sección tenga contenido dinámico.
     const latinReviews = [
