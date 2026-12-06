@@ -8,11 +8,21 @@
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
   <title>MG Radio Latina | ¡Suena sabroso!</title>
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://mgradiolatina.com/">
+   <meta property="og:type" content="website">
+   <meta property="og:locale" content="es_ES">
+   <meta property="og:url" content="https://mgradiolatina.com/">
   <meta property="og:site_name" content="MG Radio Latina">
   <meta property="og:title" content="MG Radio Latina | ¡Suena sabroso!">
   <meta property="og:description" content="Salsa, merengue, música venezolana y mucho sabor latino. Escúchanos en vivo.">
-  <meta property="og:image" content="/logo.png">
+  <meta property="og:image" content="https://mgradiolatina.com/logo.png">
+   <meta property="og:image:alt" content="Logo de MG Radio Latina — ¡Suena sabroso!">
+   <meta property="og:image:width" content="1254">
+   <meta property="og:image:height" content="1254">
+   <meta name="twitter:card" content="summary">
+   <meta name="twitter:title" content="MG Radio Latina | ¡Suena sabroso!">
+   <meta name="twitter:description" content="Salsa, merengue, música venezolana y mucho sabor latino. Escúchanos en vivo.">
+   <meta name="twitter:image" content="https://mgradiolatina.com/logo.png">
   <style>
     :root {
       --ink: #17243b;
@@ -117,6 +127,26 @@
       letter-spacing: .08em; text-transform: uppercase;
     }
     .station-line span:nth-child(2) { color: #ffd66b; }
+    .latina-vu-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 15px auto 0; padding: 8px 14px; width: fit-content;
+      border: 1px solid rgba(238,229,216,.9); border-radius: 12px;
+      background: linear-gradient(135deg, #202a39, #101923);
+      box-shadow: 0 6px 16px rgba(23,36,59,.13);
+    }
+    .latina-vu-label { color: #e8edf2; font-size: .62rem; font-weight: 850; letter-spacing: .12em; }
+    .latina-vu-channel { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .latina-vu-bars {
+      display: flex; flex-direction: column-reverse; gap: 2px; width: 13px;
+      height: 58px; padding: 2px; overflow: hidden; border: 1px solid #536071;
+      border-radius: 3px; background: #080d13;
+    }
+    .latina-vu-bars i { display: block; flex: 1; min-height: 1px; border-radius: 1px; background: #20b45a; opacity: .14; transition: opacity .12s linear, filter .12s linear; }
+    .latina-vu-bars i:nth-child(n+14):nth-child(-n+17) { background: #e8c43c; }
+    .latina-vu-bars i:nth-child(n+18) { background: #e54b3e; }
+    .latina-vu-bars i.on { opacity: 1; filter: brightness(1.25); box-shadow: 0 0 5px currentColor; }
+    .latina-vu-caption { color: #c9d2dc; font-size: .62rem; letter-spacing: .08em; }
+    @media (prefers-reduced-motion: reduce) { .latina-vu-bars i { transition: none; } }
     .genres {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 9px;
       margin: 25px 0 0;
@@ -228,6 +258,11 @@
             <span>¡Suena sabroso!</span>
           </div>
         </div>
+        <div class="latina-vu-wrap" aria-label="Vúmetros estéreo animados">
+          <div class="latina-vu-channel"><span class="latina-vu-label">L</span><div class="latina-vu-bars" id="latina-vu-left"></div></div>
+          <div class="latina-vu-channel"><span class="latina-vu-label">R</span><div class="latina-vu-bars" id="latina-vu-right"></div></div>
+          <span class="latina-vu-caption">VU · ESTÉREO</span>
+        </div>
         <div class="genres" aria-label="Estilos musicales">
           <span class="genre">Salsa</span>
           <span class="genre">Merengue</span>
@@ -264,7 +299,7 @@
     <section class="content-section" aria-labelledby="reviews-heading">
       <h2 class="section-heading" id="reviews-heading">El rincón de la música latina</h2>
       <p class="section-intro">Historias, voces y canciones que forman parte de nuestra memoria musical.</p>
-      <div class="review-grid">
+      <div class="review-grid" id="latin-review-grid">
         <article class="review-card">
           <p class="review-tag">Salsa · Una voz inolvidable</p>
           <h3>Celia Cruz: energía que no envejece</h3>
@@ -320,18 +355,33 @@
     updateStationClocks();
     setInterval(updateStationClocks, 1000);
 
+    // Los datos musicales se consultan directamente a MediaCP. Esta consulta
+    // es independiente del reproductor: funciona aunque el visitante no pulse Play.
     const statsUrl = 'https://mpc.myradiostream.eu:2020/json/stream/mgradiolatina';
     const historyList = document.getElementById('history-list');
     const historyStatus = document.getElementById('history-status');
-    let currentTitle = document.getElementById('current-title');
-    let currentMeta = document.getElementById('current-meta');
     let currentTrack = document.getElementById('current-track');
+    let musicFetchInProgress = false;
+    const coverCache = new Map();
+    const coverRequests = new Map();
+
+    function normalizeMusicText(value) {
+      return String(value || '').toLowerCase().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ')
+        .trim().replace(/\s+/g, ' ');
+    }
 
     function isNonMusicItem(value) {
-      return /\b(sweeper|sweepers|jingle|spot|cuña|cuna|promo|promocional|identificaci[oó]n)\b/i.test(value || '');
+      const normalized = normalizeMusicText(value);
+      return /(?:^|\s)(?:sweeper|sweepers|jingle|jingles|spot|spots|cuna|cunas|promo|promos|promocion|promocional|identificacion|separador|publicidad|anuncio|anuncios)(?=\s|$)/.test(normalized);
     }
 
     function splitTrack(value) {
+      if (value && typeof value === 'object') {
+        const artist = String(value.artist || value.artistName || '').trim();
+        const title = String(value.title || value.track || value.trackName || '').trim();
+        if (artist || title) return { artist: artist || 'MG Radio Latina', title: title || 'Información no disponible' };
+      }
       const text = String(value || '').trim();
       const parts = text.split(/\s[-–—]\s/);
       if (parts.length >= 2) {
@@ -340,100 +390,243 @@
       return { artist: 'MG Radio Latina', title: text || 'Información no disponible' };
     }
 
+    function safeCoverUrl(value) {
+      const cover = String(value || '').trim();
+      return /^https?:\/\//i.test(cover) ? cover : '';
+    }
+
+    async function findTrackCover(track) {
+      const query = [track.artist, track.title].filter(Boolean).join(' ').trim();
+      const key = normalizeMusicText(query);
+      if (!key) return '';
+      if (coverCache.has(key)) return coverCache.get(key);
+      if (coverRequests.has(key)) return coverRequests.get(key);
+
+      const request = (async () => {
+        try {
+          const url = 'https://itunes.apple.com/search?term=' +
+            encodeURIComponent(query) + '&media=music&entity=song&country=VE&limit=8';
+          const response = await fetch(url, { cache: 'force-cache' });
+          if (!response.ok) return '';
+          const data = await response.json();
+          const results = Array.isArray(data.results) ? data.results : [];
+          const wantedArtist = normalizeMusicText(track.artist);
+          const wantedTitle = normalizeMusicText(track.title);
+          const match = results
+            .filter(item => item.artworkUrl100 && item.trackName && item.artistName)
+            .map(item => {
+              const artist = normalizeMusicText(item.artistName);
+              const title = normalizeMusicText(item.trackName);
+              const artistMatch = wantedArtist && (artist.includes(wantedArtist) || wantedArtist.includes(artist));
+              const titleMatch = wantedTitle && (title === wantedTitle || title.startsWith(wantedTitle + ' ') || wantedTitle.startsWith(title + ' '));
+              return { item, score: (artistMatch ? 2 : 0) + (titleMatch ? 3 : 0) };
+            })
+            .filter(entry => entry.score >= 4)
+            .sort((a, b) => b.score - a.score)[0]?.item;
+          const cover = match ? match.artworkUrl100.replace('100x100bb', '300x300bb') : '';
+          coverCache.set(key, cover);
+          return cover;
+        } catch (_) {
+          coverCache.set(key, '');
+          return '';
+        } finally {
+          coverRequests.delete(key);
+        }
+      })();
+      coverRequests.set(key, request);
+      return request;
+    }
+
     function makeTrackCard(track, cover, current) {
       const card = document.createElement('article');
       card.className = 'track-card';
-
-      if (cover && /^https?:\/\//i.test(cover)) {
-        const img = document.createElement('img');
-        img.src = cover;
-        img.alt = 'Carátula de ' + track.title;
-        img.loading = 'lazy';
-        img.onerror = () => {
-          const placeholder = document.createElement('div');
-          placeholder.className = 'cover-placeholder';
-          placeholder.setAttribute('aria-hidden', 'true');
-          placeholder.textContent = 'MG';
-          img.replaceWith(placeholder);
-        };
-        card.appendChild(img);
-      } else {
-        const placeholder = document.createElement('div');
-        placeholder.className = 'cover-placeholder';
-        placeholder.setAttribute('aria-hidden', 'true');
-        placeholder.textContent = 'MG';
-        card.appendChild(placeholder);
-      }
+      const img = document.createElement('img');
+      img.src = safeCoverUrl(cover) || '/logo.png';
+      img.alt = cover ? 'Carátula de ' + track.title : 'MG Radio Latina';
+      img.loading = 'lazy';
+      img.onerror = () => {
+        if (!img.src.endsWith('/logo.png')) img.src = '/logo.png';
+      };
+      card.appendChild(img);
 
       const copy = document.createElement('div');
       copy.className = 'track-copy';
       const title = document.createElement('p');
       title.className = 'track-title';
-      if (current) title.id = 'current-title';
       title.textContent = track.title;
       const meta = document.createElement('p');
       meta.className = 'track-meta';
-      if (current) meta.id = 'current-meta';
       meta.textContent = track.artist;
       copy.append(title, meta);
       card.appendChild(copy);
+      if (current) card.id = 'current-track';
       return card;
     }
 
+    async function addHistoryCover(img, track, directCover) {
+      if (safeCoverUrl(directCover)) {
+        img.src = directCover;
+        return;
+      }
+      const cover = await findTrackCover(track);
+      if (cover && img.isConnected) img.src = cover;
+      return cover;
+    }
+
+    let lastNowPlaying = '';
+    let lastHistorySignature = '';
+
     async function updateMusicInfo() {
+      if (musicFetchInProgress) return;
+      musicFetchInProgress = true;
       try {
-        const response = await fetch(statsUrl, { cache: 'no-store' });
+        const response = await fetch(statsUrl, {
+          cache: 'no-store',
+          mode: 'cors',
+          headers: { 'Accept': 'application/json' }
+        });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
 
+        // Canción actual: coverart es la portada publicada por MediaCP.
         const nowPlaying = String(data.nowplaying || '').trim();
-        if (nowPlaying) {
+        if (nowPlaying && nowPlaying !== lastNowPlaying) {
           const current = splitTrack(nowPlaying);
-          currentTitle.textContent = current.title;
-          currentMeta.textContent = current.artist;
-          const cover = String(data.coverart || '');
-          const replacement = makeTrackCard(current, cover, true);
-          replacement.id = 'current-track';
+          const directCover = safeCoverUrl(data.coverart);
+          const replacement = makeTrackCard(current, directCover, true);
           currentTrack.replaceWith(replacement);
           currentTrack = replacement;
-          currentTitle = replacement.querySelector('#current-title');
-          currentMeta = replacement.querySelector('#current-meta');
+          lastNowPlaying = nowPlaying;
+          if (!directCover) {
+            const img = replacement.querySelector('img');
+            addHistoryCover(img, current, '');
+          }
         }
 
-        const tracks = Array.isArray(data.trackhistory) ? data.trackhistory : [];
-        const coverKey = Object.keys(data).find(key => /cover|artwork|history.*image|image.*history/i.test(key) && Array.isArray(data[key]));
-        const covers = coverKey ? data[coverKey] : []; 
-        historyList.replaceChildren();
-
-        const visibleTracks = tracks
-          .map((item, index) => ({ item: String(item || '').trim(), index }))
-          .filter(entry => entry.item && !isNonMusicItem(entry.item))
+        // MediaCP entrega trackhistory aunque el reproductor del visitante esté pausado.
+        const rawTracks = Array.isArray(data.trackhistory) ? data.trackhistory : [];
+        const coverKey = Object.keys(data).find(key =>
+          /cover|artwork|history.*image|image.*history/i.test(key) &&
+          Array.isArray(data[key])
+        );
+        const covers = coverKey ? data[coverKey] : [];
+        const currentKey = normalizeMusicText(nowPlaying);
+        const seen = new Set();
+        const visibleTracks = rawTracks
+          .map((item, index) => ({ item, index, raw: typeof item === 'string' ? item : '' }))
+          .filter(entry => entry.raw.trim() && !isNonMusicItem(entry.raw))
+          .filter(entry => {
+            const key = normalizeMusicText(entry.raw);
+            if (!key || key === currentKey || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          })
           .slice(0, 8);
 
-        visibleTracks.forEach(entry => {
-          const track = splitTrack(entry.item);
-          const cover = String(covers[entry.index] || '');
-          historyList.appendChild(makeTrackCard(track, cover, false));
-        });
-
-        if (!visibleTracks.length) {
-          const empty = document.createElement('p');
-          empty.className = 'history-status';
-          empty.textContent = 'El historial musical aparecerá aquí cuando haya canciones registradas.';
-          historyList.appendChild(empty);
+        const historySignature = visibleTracks.map(entry => entry.raw).join('|') +
+          '::' + visibleTracks.map(entry => safeCoverUrl(covers[entry.index])).join('|');
+        if (historySignature !== lastHistorySignature) {
+          historyList.replaceChildren();
+          if (visibleTracks.length) {
+            visibleTracks.forEach(entry => {
+              const track = splitTrack(entry.raw);
+              const directCover = safeCoverUrl(covers[entry.index]);
+              const card = makeTrackCard(track, directCover, false);
+              historyList.appendChild(card);
+              if (!directCover) {
+                const img = card.querySelector('img');
+                addHistoryCover(img, track, '');
+              }
+            });
+          } else {
+            const empty = document.createElement('p');
+            empty.className = 'history-status';
+            empty.textContent = 'La emisora todavía no ha publicado canciones anteriores.';
+            historyList.appendChild(empty);
+          }
+          lastHistorySignature = historySignature;
         }
-        historyStatus.textContent = 'Datos de reproducción actualizados desde la emisora.';
+        historyStatus.textContent = 'Historial actualizado desde MediaCP · ' +
+          new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
       } catch (error) {
-        historyStatus.textContent = 'No se pudo consultar el historial automáticamente. La emisión continúa disponible en el reproductor.';
-        if (currentTitle.textContent === 'Conectando con la emisora…') {
-          currentTitle.textContent = 'MG Radio Latina en directo';
-          currentMeta.textContent = 'La información de canciones se está intentando actualizar.';
+        // No borrar lo último que ya se mostró si hay un fallo temporal de consulta.
+        historyStatus.textContent = 'No se pudo actualizar ahora; se conserva la última información disponible.';
+        const title = currentTrack.querySelector('.track-title');
+        if (title && title.textContent === 'Conectando con la emisora…') {
+          title.textContent = 'Esperando información musical…';
         }
+      } finally {
+        musicFetchInProgress = false;
       }
     }
 
     updateMusicInfo();
-    setInterval(updateMusicInfo, 30000);
+    setInterval(updateMusicInfo, 20000);
+
+    // Vúmetros visuales suavizados, como los de MG Radio Online.
+    // Son una animación decorativa y no una medición eléctrica del stream.
+    function buildVuBars(id, count = 22) {
+      const container = document.getElementById(id);
+      if (!container) return [];
+      container.replaceChildren();
+      const bars = [];
+      for (let i = 0; i < count; i++) {
+        const bar = document.createElement('i');
+        container.appendChild(bar);
+        bars.push(bar);
+      }
+      return bars;
+    }
+    const vuLeft = buildVuBars('latina-vu-left');
+    const vuRight = buildVuBars('latina-vu-right');
+    let vuLevelLeft = 8;
+    let vuLevelRight = 10;
+    function animateVu() {
+      [vuLeft, vuRight].forEach((bars, channel) => {
+        let level = channel === 0 ? vuLevelLeft : vuLevelRight;
+        level += Math.round((Math.random() * 8) - 4);
+        level = Math.max(3, Math.min(21, level));
+        if (channel === 0) vuLevelLeft = level; else vuLevelRight = level;
+        bars.forEach((bar, index) => bar.classList.toggle('on', index < level));
+      });
+    }
+    animateVu();
+    setInterval(animateVu, 190);
+
+    // Reseñas breves que van rotando para que la sección tenga contenido dinámico.
+    const latinReviews = [
+      { tag: 'Salsa · Una voz inolvidable', title: 'Celia Cruz: energía que no envejece', text: 'Su manera de interpretar convirtió cada canción en una celebración. Una voz poderosa, llena de personalidad, que sigue invitando a cantar y bailar.' },
+      { tag: 'Salsa · Sabor venezolano', title: 'Oscar D’León: el bajo también canta', text: 'Con ritmo, carisma y una presencia escénica inconfundible, ayudó a llevar el sonido salsero venezolano a escenarios de todo el mundo.' },
+      { tag: 'Música venezolana · Tradición', title: 'La gaita: sonido de Navidad', text: 'Entre furros, tamboras y voces corales, la gaita reúne recuerdos familiares y espíritu festivo. Es uno de los sonidos que anuncian la Navidad venezolana.' },
+      { tag: 'Merengue · Identidad dominicana', title: 'Juan Luis Guerra: poesía con ritmo', text: 'Sus canciones unen merengue, bachata y arreglos cuidados con letras llenas de imágenes. Una combinación que llevó la música dominicana a públicos de todo el mundo.' },
+      { tag: 'Salsa · Crónica urbana', title: 'Rubén Blades: canciones que cuentan historias', text: 'En su repertorio, la salsa también se convierte en relato: personajes, barrios y escenas cotidianas contadas con mirada propia.' },
+      { tag: 'Música venezolana · Clásicos', title: 'Billo’s Caracas Boys: una orquesta para celebrar', text: 'Su sonido acompañó generaciones de fiestas y reuniones. La orquesta forma parte de la memoria bailable venezolana y de su tradición de fin de año.' },
+      { tag: 'Salsa · Sonido caribeño', title: 'El Gran Combo: una escuela de sabor', text: 'Con una trayectoria extensa y un sonido reconocible, la agrupación puertorriqueña ha mantenido viva una forma clásica de hacer salsa bailable.' },
+      { tag: 'Tropical · Fiesta popular', title: 'Los Melódicos: ritmo para varias generaciones', text: 'La orquesta venezolana hizo del repertorio tropical una banda sonora de fiestas, celebraciones y bailes en todo el país.' }
+    ];
+    const latinReviewGrid = document.getElementById('latin-review-grid');
+    let latinReviewOffset = 0;
+    function renderLatinReviews() {
+      if (!latinReviewGrid) return;
+      latinReviewGrid.replaceChildren();
+      for (let i = 0; i < 3; i++) {
+        const item = latinReviews[(latinReviewOffset + i) % latinReviews.length];
+        const article = document.createElement('article');
+        article.className = 'review-card';
+        const tag = document.createElement('p');
+        tag.className = 'review-tag';
+        tag.textContent = item.tag;
+        const heading = document.createElement('h3');
+        heading.textContent = item.title;
+        const paragraph = document.createElement('p');
+        paragraph.textContent = item.text;
+        article.append(tag, heading, paragraph);
+        latinReviewGrid.appendChild(article);
+      }
+      latinReviewOffset = (latinReviewOffset + 3) % latinReviews.length;
+    }
+    renderLatinReviews();
+    setInterval(renderLatinReviews, 25000);
   </script>
 </body>
 </html>
