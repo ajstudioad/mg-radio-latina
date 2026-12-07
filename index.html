@@ -95,7 +95,9 @@
     }
     .clock-label { display: block; color: var(--muted); font-size: .65rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .clock-time { display: block; margin-top: 2px; color: var(--ink); font-size: 1.12rem; font-weight: 850; font-variant-numeric: tabular-nums; }
-    main { padding: 8px 0 54px; }
+    main { padding: 8px 0 54px; display: flex; flex-direction: column; }
+    .season-banner { order: 1; }
+    .radio-layout { order: 2; }
     .radio-layout {
       display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
       align-items: start; gap: 22px; max-width: 1000px; margin: 0 auto;
@@ -192,6 +194,8 @@
     footer { padding: 0 0 28px; color: #89909c; text-align: center; font-size: .82rem; }
     footer strong { color: var(--ink); }
     @media (max-width: 650px) {
+      .radio-layout { order: 1; }
+      .season-banner { order: 2; }
       header { padding-top: 18px; }
       .brand { flex-direction: column; gap: 10px; text-align: center; }
       .brand img { width: min(220px, 58vw); }
@@ -221,7 +225,8 @@
     </div>
   </header>
 
-  <section class="season-banner wrap" aria-label="Mensajes especiales de Navidad y relojes">
+  <main class="wrap">
+    <section class="season-banner wrap" aria-label="Mensajes especiales de Navidad y relojes">
     <div class="season-copy">
       <p class="season-kicker">Especial de Navidad y fin de año</p>
       <p class="season-message" id="season-message" aria-live="polite">Esta Navidad, la música de fin de año <strong>suena por MG Radio Latina.</strong></p>
@@ -240,9 +245,7 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <main class="wrap">
+    </section>
     <div class="radio-layout">
       <section class="player-card" aria-label="Reproductor de MG Radio Latina">
         <div class="live"><span class="live-dot"></span> EN DIRECTO</div>
