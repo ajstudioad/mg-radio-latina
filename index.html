@@ -217,29 +217,274 @@
       .player-card { border-radius: 20px; }
       .content-section { margin-top: 28px; }
     }
+
+    /* Rediseño de posiciones: conserva intactas las funciones existentes */
+    @media (min-width: 651px) {
+      header { padding: 24px 0 14px; }
+      .brand { justify-content: flex-start; gap: 26px; }
+      .brand-copy { max-width: 500px; }
+      .season-banner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+        max-width: 1000px;
+        margin: 8px auto 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+      }
+      .season-copy {
+        width: min(100%, 470px);
+        min-height: 112px;
+        margin: 0;
+        padding: 13px 18px;
+        border: 1px solid rgba(242,138,22,.24);
+        border-left: 5px solid var(--orange);
+        border-radius: 14px;
+        background: linear-gradient(100deg, #fff4d9, #fffaf2 62%, #fff0e8);
+        box-shadow: 0 8px 24px rgba(49,39,23,.06);
+      }
+      .clock-group { justify-self: end; margin-right: 8px; }
+      .radio-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+        align-items: start;
+        gap: 22px;
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .player-card {
+        width: 100%;
+        max-width: 520px;
+        justify-self: center;
+        margin: 0 auto;
+      }
+      .radio-side {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        min-width: 0;
+      }
+      .radio-side .content-section { margin: 0; }
+    }
+    @media (max-width: 650px) {
+      header { padding: 15px 0 10px; }
+      .brand {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+        text-align: left;
+      }
+      .brand img { width: min(112px, 29vw); flex: 0 0 auto; }
+      .brand-copy { min-width: 0; max-width: none; }
+      .eyebrow {
+        margin: 0 0 6px;
+        font-size: .58rem;
+        letter-spacing: .11em;
+        line-height: 1.3;
+      }
+      .slogan { margin: 0; font-size: clamp(1.2rem, 5vw, 1.55rem); line-height: 1.1; }
+      .intro { margin: 6px 0 0; font-size: .8rem; line-height: 1.35; }
+      main { padding-top: 6px; }
+      .season-banner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        margin: 4px auto 16px;
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+      }
+      .clock-group {
+        order: 1;
+        align-self: center;
+        padding: 8px 10px;
+        border: 1px solid rgba(242,138,22,.20);
+        border-radius: 13px;
+        background: rgba(255,255,255,.82);
+      }
+      .clocks { justify-content: center; gap: 8px; }
+      .clock { min-width: 0; padding: 6px 9px; }
+      .clock-time { font-size: 1rem; }
+      .season-copy {
+        order: 2;
+        width: min(88%, 420px);
+        margin: 0 auto;
+        padding: 11px 14px;
+        text-align: left;
+        border: 1px solid rgba(242,138,22,.24);
+        border-left: 5px solid var(--orange);
+        border-radius: 14px;
+        background: linear-gradient(100deg, #fff4d9, #fffaf2 62%, #fff0e8);
+        box-shadow: 0 8px 24px rgba(49,39,23,.06);
+      }
+      .radio-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .player-card {
+        order: 1;
+        width: 100%;
+        max-width: none;
+        margin: 0 auto;
+        padding: 19px 14px;
+        border-radius: 20px;
+      }
+      .radio-side {
+        order: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        width: 100%;
+      }
+      .radio-side .content-section { margin: 0; }
+      .content-section { margin-top: 22px; }
+    }
+
+  
+
+    .featured-album-cover.cover-fallback {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 10px; color: #fff; font-weight: 900; line-height: 1.12;
+      letter-spacing: .04em; text-transform: uppercase;
+      background: linear-gradient(145deg, #10243d, #d94b22 62%, #f5a623);
+      white-space: normal;
+    }
+    .left-column { min-height: 100%; }
+    .left-column .content-section {
+      flex: 1; display: flex; flex-direction: column; min-height: 0;
+    }
+    .left-column .history-grid {
+      flex: 1; align-content: start; grid-template-columns: 1fr;
+    }
+    @media (min-width: 1051px) {
+      .left-column .season-banner { margin-left: 0; }
+    }
+
+    /* Distribución aprobada: historial | reproductor | ahora suena / álbum */
+    header { padding: 22px 0 16px; }
+    .brand {
+      display: grid;
+      grid-template-columns: minmax(180px, 260px) minmax(300px, 1fr) minmax(260px, 330px);
+      align-items: center;
+      gap: 24px;
+    }
+    .brand img { width: min(100%, 220px); justify-self: center; }
+    .brand-copy {
+      max-width: none;
+      padding-left: 26px;
+      border-left: 2px solid rgba(242,138,22,.72);
+    }
+    .clock-group {
+      justify-self: end;
+      padding-left: 26px;
+      border-left: 2px solid rgba(242,138,22,.72);
+    }
+    main { display: flex; flex-direction: column; padding-top: 8px; }
+    .radio-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, .92fr) minmax(390px, 1.48fr) minmax(250px, .92fr);
+      align-items: stretch;
+      gap: 18px;
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+    .left-column, .radio-side { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+    .left-column .season-banner {
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid rgba(242,138,22,.24);
+      border-left: 5px solid var(--orange);
+      border-radius: 14px;
+      background: linear-gradient(100deg, #fff4d9, #fffaf2 62%, #fff0e8);
+      box-shadow: 0 8px 24px rgba(49,39,23,.06);
+    }
+    .left-column .season-copy { width: 100%; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+    .left-column .content-section { width: 100%; max-width: none; margin: 0; }
+    .player-card { width: 100%; max-width: none; margin: 0; align-self: start; }
+    .radio-side .content-section { width: 100%; max-width: none; margin: 0; }
+    .radio-side .section-heading { font-size: clamp(1.15rem, 1.7vw, 1.45rem); }
+    .featured-album {
+      padding: 0 0 14px;
+      overflow: hidden;
+      border: 1px solid rgba(238,229,216,.9);
+      border-radius: 18px;
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow);
+    }
+    .featured-album > .section-heading {
+      margin: 0 0 14px;
+      padding: 11px 15px;
+      color: #fff;
+      background: linear-gradient(100deg, #c91e24, #ff9700);
+      font-size: 1.2rem;
+    }
+    .featured-album-card { display: flex; align-items: center; gap: 14px; padding: 0 14px; min-width: 0; }
+    .featured-album-cover { display: block; width: clamp(92px, 9vw, 142px); aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 14px rgba(20,30,50,.14); flex: 0 0 auto; }
+    .featured-album-copy { min-width: 0; }
+    .featured-album-genre { margin: 0 0 5px; color: #bd4b36; font-size: .68rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .featured-album-copy h3 { margin: 0 0 4px; color: var(--ink); font-size: 1.05rem; line-height: 1.25; }
+    .featured-album-copy p:not(.featured-album-genre) { margin: 0 0 4px; color: var(--muted); font-size: .9rem; }
+    .featured-album-copy span { color: #bd4b36; font-size: .88rem; font-weight: 800; }
+    .featured-album-dots { display: flex; justify-content: center; gap: 9px; margin: 13px 0 0; }
+    .featured-album-dots span { width: 9px; height: 9px; border-radius: 50%; background: #f0d9c8; }
+    .featured-album-dots span.active { background: #f47700; transform: scale(1.18); }
+    @media (max-width: 1050px) {
+      .brand { grid-template-columns: 170px minmax(0,1fr); }
+      .clock-group { grid-column: 1 / -1; justify-self: center; }
+      .radio-layout { grid-template-columns: minmax(220px,.85fr) minmax(340px,1.15fr); }
+      .radio-side { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+      .radio-side .featured-album { grid-column: 1 / -1; }
+    }
+    @media (max-width: 700px) {
+      header { padding: 14px 0 10px; }
+      .brand { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+      .brand img { width: min(150px, 42vw); }
+      .brand-copy { text-align: center; padding-left: 0; border-left: 0; }
+      .clock-group { padding-left: 0; border-left: 0; }
+      .eyebrow { margin: 0 0 4px; font-size: .62rem; }
+      .slogan { margin: 0; font-size: clamp(1.35rem, 6vw, 1.8rem); }
+      .intro { margin: 5px 0 0; font-size: .86rem; }
+      .clock-group { align-self: center; margin: 10px auto 0; }
+      .clocks { justify-content: center; }
+      .radio-layout { display: flex; flex-direction: column; gap: 16px; }
+      .left-column { order: 2; }
+      .left-column .season-banner { width: min(88%, 420px); align-self: center; }
+      .player-card { order: 1; width: 100%; }
+      .radio-side { order: 3; display: flex; flex-direction: column; }
+      .featured-album-cover { width: 118px; }
+      .content-section { margin-top: 0; }
+    }
+
   </style>
 </head>
 <body>
   <div class="topline"></div>
   <header>
     <div class="wrap brand">
-      <img src="/logo.png" alt="Logo de MG Radio Latina">
+      <img src="logo.png" alt="Logo de MG Radio Latina">
       <div class="brand-copy">
         <p class="eyebrow">Circuito MG de Venezuela</p>
-        <h1>MG Radio Latina</h1>
         <p class="slogan">¡Suena sabroso!</p>
         <p class="intro">La alegría de nuestra música, estés donde estés.</p>
       </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="season-banner wrap" aria-label="Mensajes especiales de Navidad y relojes">
-    <div class="season-copy">
-      <p class="season-kicker">Especial de Navidad y fin de año</p>
-      <p class="season-message" id="season-message" aria-live="polite">Esta Navidad, la música de fin de año <strong>suena por MG Radio Latina.</strong></p>
-      <div class="season-decor" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span></div>
-    </div>
     <div class="clock-group" aria-label="Hora en Venezuela y España">
       <p class="clocks-heading">Hora:</p>
       <div class="clocks">
@@ -253,8 +498,29 @@
         </div>
       </div>
     </div>
-    </section>
+    </div>
+  </header>
+
+  <main class="wrap">
     <div class="radio-layout">
+      <div class="left-column">
+        <section class="season-banner wrap" aria-label="Mensaje especial de Navidad">
+    <div class="season-copy">
+      <p class="season-kicker">Especial de Navidad y fin de año</p>
+      <p class="season-message" id="season-message" aria-live="polite">Esta Navidad, la música de fin de año <strong>suena por MG Radio Latina.</strong></p>
+      <div class="season-decor" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span></div>
+    </div>
+
+    </section>
+                <section class="content-section" aria-labelledby="history-heading">
+          <h2 class="section-heading" id="history-heading">Lo que ha sonado</h2>
+          <p class="section-intro">Historial de reproducción con las carátulas disponibles.</p>
+          <div class="history-grid" id="history-list">
+            <div class="track-card"><div class="cover-placeholder" aria-hidden="true">MG</div><div class="track-copy"><p class="track-title">Cargando historial…</p></div></div>
+          </div>
+          <p class="history-status" id="history-status" aria-live="polite"></p>
+        </section>
+      </div>
       <section class="player-card" aria-label="Reproductor de MG Radio Latina">
         <div class="live"><span class="live-dot"></span> EN DIRECTO</div>
         <h2>Escucha MG Radio Latina</h2>
@@ -296,13 +562,23 @@
           </div>
         </section>
 
-        <section class="content-section" aria-labelledby="history-heading">
-          <h2 class="section-heading" id="history-heading">Lo que ha sonado</h2>
-          <p class="section-intro">Historial de reproducción con las carátulas disponibles.</p>
-          <div class="history-grid" id="history-list">
-            <div class="track-card"><div class="cover-placeholder" aria-hidden="true">MG</div><div class="track-copy"><p class="track-title">Cargando historial…</p></div></div>
+
+        <section class="content-section featured-album" aria-labelledby="featured-album-heading">
+          <h2 class="section-heading" id="featured-album-heading">Álbum destacado</h2>
+          <div class="featured-album-card" aria-live="polite">
+            <img class="featured-album-cover" id="featured-album-cover"
+              src="https://media.s-bol.com/RPyr53xYvJ4z/G6OXgQ/1200x1183.jpg"
+              alt="Portada del álbum Bachata Rosa de Juan Luis Guerra 4.40" loading="lazy">
+            <div class="featured-album-copy">
+              <p class="featured-album-genre" id="featured-album-genre">Merengue · Bachata</p>
+              <h3 id="featured-album-title">Bachata Rosa</h3>
+              <p id="featured-album-artist">Juan Luis Guerra 4.40</p>
+              <span id="featured-album-year">1990</span>
+            </div>
           </div>
-          <p class="history-status" id="history-status" aria-live="polite"></p>
+          <div class="featured-album-dots" id="featured-album-dots" aria-label="Álbumes destacados">
+<span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
         </section>
       </aside>
     </div>
@@ -755,5 +1031,90 @@
     renderLatinReviews();
     setInterval(renderLatinReviews, 25000);
   </script>
+
+  <script>
+    (() => {
+      const albums = [
+        { genre: "Merengue · Bachata", title: "Bachata Rosa", artist: "Juan Luis Guerra 4.40", year: "1990", cover: "https://media.s-bol.com/RPyr53xYvJ4z/G6OXgQ/1200x1183.jpg" },
+        { genre: "Salsa", title: "Siembra", artist: "Willie Colón & Rubén Blades", year: "1978", cover: "https://mylongplay.com/cdn/shop/products/SIEMBRA_d497e1d0-d274-43ff-a75f-064dc2b6f217_1200x1200.jpg?v=1629320180" },
+        { genre: "Música venezolana", title: "Serenata Guayanesa Vol. 4", artist: "Serenata Guayanesa", year: "1978", cover: "https://i.ebayimg.com/images/g/R5kAAOSwsgNkh6ze/s-l1200.jpg" },
+        { genre: "Gaita zuliana", title: "Maracaibo 15", artist: "Maracaibo 15", year: "1977", cover: "https://3.bp.blogspot.com/-iPXlcd53wQU/UdyIrEJho0I/AAAAAAAAAUI/jpoYFU6KRVw/s400/Maracaibo%2B15%2B1977%2B-%2BMaracaibo%2B15.jpg" },
+        { genre: "Merengue", title: "Areíto", artist: "Juan Luis Guerra 4.40", year: "1992", cover: "" },
+        { genre: "Salsa venezolana", title: "Llorarás", artist: "Oscar D’León", year: "1983", cover: "" },
+        { genre: "Salsa", title: "El Gran Varón", artist: "Willie Colón", year: "1989", cover: "" },
+        { genre: "Gaita zuliana", title: "La Grey Zuliana", artist: "Ricardo Aguirre", year: "1968", cover: "" },
+        { genre: "Música venezolana", title: "Guaco 80", artist: "Guaco", year: "1980", cover: "" },
+        { genre: "Merengue", title: "Abusadora", artist: "Wilfrido Vargas", year: "1982", cover: "" }
+      ];
+      const image = document.getElementById("featured-album-cover");
+      const genre = document.getElementById("featured-album-genre");
+      const title = document.getElementById("featured-album-title");
+      const artist = document.getElementById("featured-album-artist");
+      const year = document.getElementById("featured-album-year");
+      const dots = document.querySelectorAll("#featured-album-dots span");
+      if (!image || !genre || !title || !artist || !year) return;
+      let current = 0;
+      const showAlbum = (index) => {
+        const item = albums[index];
+        image.alt = `Carátula de ${item.title}, ${item.artist}`;
+        image.classList.remove("cover-fallback");
+        image.style.display = item.cover ? "block" : "none";
+        if (item.cover) {
+          image.onerror = () => {
+            image.onerror = null;
+            image.style.display = "none";
+            let tile = document.getElementById("featured-album-fallback");
+            if (!tile) {
+              tile = document.createElement("div");
+              tile.id = "featured-album-fallback";
+              tile.className = "featured-album-cover cover-fallback";
+              image.insertAdjacentElement("afterend", tile);
+            }
+            tile.textContent = item.title;
+            tile.style.display = "flex";
+          };
+          image.src = item.cover;
+        } else {
+          image.removeAttribute("src");
+          image.alt = `Diseño tipográfico para ${item.title}`;
+        }
+        genre.textContent = item.genre;
+        title.textContent = item.title;
+        artist.textContent = item.artist;
+        year.textContent = item.year;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+        image.dataset.fallbackText = item.title;
+        image.style.backgroundImage = "linear-gradient(145deg, #10243d, #d94b22 62%, #f5a623)";
+      };
+      // The image element itself cannot display text when no cover is available;
+      // show a CSS-generated title tile beside the image in those cases.
+      const show = (index) => {
+        showAlbum(index);
+        const item = albums[index];
+        if (!item.cover) {
+          image.style.display = "none";
+          let tile = document.getElementById("featured-album-fallback");
+          if (!tile) {
+            tile = document.createElement("div");
+            tile.id = "featured-album-fallback";
+            tile.className = "featured-album-cover cover-fallback";
+            image.insertAdjacentElement("afterend", tile);
+          }
+          tile.textContent = item.title;
+          tile.style.display = "flex";
+        } else {
+          image.style.display = "block";
+          const tile = document.getElementById("featured-album-fallback");
+          if (tile) tile.style.display = "none";
+        }
+      };
+      show(current);
+      window.setInterval(() => {
+        current = (current + 1) % albums.length;
+        show(current);
+      }, 7000);
+    })();
+  </script>
+
 </body>
 </html>
