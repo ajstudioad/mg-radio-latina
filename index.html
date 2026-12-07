@@ -195,9 +195,15 @@
     footer { padding: 0 0 28px; color: #89909c; text-align: center; font-size: .82rem; }
     footer strong { color: var(--ink); }
     @media (max-width: 650px) {
-      .radio-layout { order: 1; }
-      .season-banner { order: 2; }
-      main > .content-section { order: 3; }
+      .season-banner { display: contents; }
+      .clock-group {
+        order: 1; align-self: stretch; padding: 10px 12px;
+        border: 1px solid rgba(242,138,22,.24); border-radius: 14px;
+        background: rgba(255,255,255,.82);
+      }
+      .radio-layout { order: 2; }
+      .season-copy { order: 3; }
+      main > .content-section { order: 4; }
       header { padding-top: 18px; }
       .brand { flex-direction: column; gap: 10px; text-align: center; }
       .brand img { width: min(220px, 58vw); }
