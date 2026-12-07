@@ -98,6 +98,7 @@
     main { padding: 8px 0 54px; display: flex; flex-direction: column; }
     .season-banner { order: 1; }
     .radio-layout { order: 2; }
+    main > .content-section { order: 3; }
     .radio-layout {
       display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
       align-items: start; gap: 22px; max-width: 1000px; margin: 0 auto;
@@ -196,6 +197,7 @@
     @media (max-width: 650px) {
       .radio-layout { order: 1; }
       .season-banner { order: 2; }
+      main > .content-section { order: 3; }
       header { padding-top: 18px; }
       .brand { flex-direction: column; gap: 10px; text-align: center; }
       .brand img { width: min(220px, 58vw); }
