@@ -515,7 +515,10 @@
     .gaita-season-heading h2 { margin:0; color:#fff; font-size:clamp(1.25rem,2.7vw,1.8rem); }
     .gaita-season-heading h2 span { color:#ffe28c; }
     .gaita-season-body { display:grid; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); gap:20px; align-items:center; padding:18px; }
-    .gaita-visual { display:flex; align-items:flex-end; min-height:155px; padding:15px; border-radius:15px; color:#fff; font-size:.75rem; font-weight:900; letter-spacing:.12em; background:linear-gradient(0deg,rgba(8,20,30,.8),rgba(8,20,30,.05)),radial-gradient(circle at 75% 20%,rgba(255,204,82,.7),transparent 30%),linear-gradient(135deg,#783b14,#d88724 48%,#402615); }
+    .gaita-visual { position:relative; display:flex; align-items:flex-end; min-height:155px; padding:15px; overflow:hidden; border-radius:15px; color:#fff; font-size:.75rem; font-weight:900; letter-spacing:.12em; background:#402615; }
+    .gaita-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .gaita-visual::after { content:""; position:absolute; inset:35% 0 0; background:linear-gradient(0deg,rgba(8,20,30,.78),transparent); }
+    .gaita-visual span { position:relative; z-index:1; }
     .gaita-copy h3 { margin:0 0 7px; font-size:1.35rem; }
     .gaita-copy p { margin:0 0 8px; color:#475467; line-height:1.55; }
     .gaita-topics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0 18px 18px; }
@@ -747,7 +750,7 @@
     <section class="gaita-season-section" aria-labelledby="gaita-season-heading">
       <div class="gaita-season-heading"><span class="gaita-icon">♫</span><div><p class="section-eyebrow">Especial de diciembre · Tradición zuliana</p><h2 id="gaita-season-heading">Temporada de Gaitas <span>y Gaitas Navideñas</span></h2></div></div>
       <div class="gaita-season-body">
-        <div class="gaita-visual" role="img" aria-label="Instrumentos tradicionales de la gaita zuliana: furro, tambora y cuatro"><span>FURRO · TAMBORA · CUATRO</span></div>
+        <div class="gaita-visual" role="img" aria-label="Instrumentos tradicionales de la gaita zuliana: furro, tambora y cuatro"><img src="gaita-navidena.jpg" alt="" loading="lazy"><span>FURRO · TAMBORA · CUATRO</span></div>
         <div class="gaita-copy"><h3>El sabor de la Navidad zuliana</h3><p>En diciembre, MG Radio Latina celebra la música que reúne a Venezuela: gaitas tradicionales, parrandas, furros, tamboras y las voces que forman parte de nuestra memoria.</p><p>Un recorrido por gaiteros inolvidables, agrupaciones históricas y gaitas navideñas de ayer y hoy.</p></div>
       </div>
       <div class="gaita-topics"><article><strong>Gaiteros inolvidables</strong><span>Ricardo Aguirre, Astolfo Romero y grandes voces de la gaita</span></article><article><strong>Agrupaciones</strong><span>Cardenales del Éxito, Gran Coquivacoa, Maracaibo 15 y más</span></article><article><strong>Tradición zuliana</strong><span>La historia de sus instrumentos, parrandas y canciones</span></article></div>
