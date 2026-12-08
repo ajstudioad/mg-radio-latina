@@ -473,66 +473,245 @@
       .content-section { margin-top: 0; }
     }
 
+
+    /* Maquetación aprobada MG Radio Latina: prioridad al reproductor y orden editorial latino */
+    body { background: radial-gradient(circle at 8% 12%, rgba(244,197,66,.14), transparent 28rem), radial-gradient(circle at 92% 18%, rgba(217,67,50,.09), transparent 27rem), linear-gradient(180deg,#fffdf9 0%,#fff7ee 100%); }
+    .site-header { padding: 14px 0 12px; }
+    .brand-redesigned { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand-redesigned > img { width: min(290px,34vw); max-height:105px; object-fit:contain; }
+    .brand-redesigned .clock-group { padding:0; border:0; flex-direction:column; }
+    .brand-redesigned .clocks-heading { margin:0 0 4px; }
+    .main-redesigned { display:flex; flex-direction:column; gap:18px; padding:8px 0 42px; }
+    .player-hero { order:1; width:100%; max-width:none; padding:20px 24px; text-align:left; color:#fff; border:0; border-radius:24px; background:linear-gradient(115deg,#101923,#17243b 65%,#071521); box-shadow:0 15px 32px rgba(13,25,40,.22); }
+    .player-topline { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:15px; }
+    .player-hero .live { color:#fff; background:linear-gradient(90deg,#c91e24,#f04427); }
+    .player-station { color:#ffd66b; font-size:.76rem; font-weight:850; letter-spacing:.12em; }
+    .player-feature-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:20px; margin-bottom:15px; }
+    .now-playing-panel { min-width:0; }
+    .now-playing-kicker { margin:0 0 8px; color:#ffb24c; font-size:.75rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
+    #current-track { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; color:#fff; }
+    #current-track img,#current-track .cover-placeholder { width:92px; height:92px; flex-basis:92px; border:2px solid rgba(255,255,255,.7); border-radius:14px; }
+    #current-track .track-title { color:#fff; font-size:clamp(1.1rem,2.4vw,1.65rem); }
+    #current-track .track-meta { color:#d5deea; font-size:1rem; }
+    .player-hero .latina-vu-wrap { margin:0; padding:10px 14px; border:1px solid #536071; background:#0b1119; box-shadow:none; }
+    .player-hero .latina-vu-bars { height:104px; width:18px; }
+    .player-hero .audio-shell { padding:8px 12px; background:#263752; border:1px solid rgba(255,255,255,.12); box-shadow:none; }
+    .player-hero audio { height:44px; }
+    .player-hero .station-line { display:none; }
+    .player-hero .genres { justify-content:flex-start; margin:13px 0 0; }
+    .player-hero .genre { color:#fff; border-color:rgba(255,255,255,.22); background:rgba(255,255,255,.08); }
+    .history-section { order:2; width:100%; max-width:none; margin:0; padding:17px 20px 14px; border:1px solid #f1e2d1; border-radius:20px; background:rgba(255,255,255,.88); box-shadow:0 9px 24px rgba(49,39,23,.07); }
+    .section-title-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+    .history-section .section-heading { margin:0; font-size:clamp(1.25rem,2.4vw,1.75rem); }
+    .section-side-note { color:var(--muted); font-size:.82rem; }
+    .history-section .history-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px; }
+    .history-section .track-card { padding:7px 0; border:0; border-bottom:1px solid #eee5d8; border-radius:0; background:transparent; box-shadow:none; }
+    .history-section .track-card img,.history-section .cover-placeholder { width:54px; height:54px; flex-basis:54px; }
+    .history-section .history-status { margin-top:8px; }
+    .gaita-season-section { order:3; overflow:hidden; border:1px solid #f1d9bf; border-radius:22px; background:linear-gradient(110deg,#fff0d7,#fffaf3 55%,#ffe8d9); box-shadow:0 10px 26px rgba(49,39,23,.08); }
+    .gaita-season-heading,.section-banner-heading { display:flex; align-items:center; gap:13px; padding:12px 18px; color:#fff; background:linear-gradient(100deg,#c91e24 0%,#f04a16 55%,#ff9b00 100%); }
+    .gaita-icon { font-size:1.9rem; }
+    .section-eyebrow { margin:0 0 3px; color:#ffe7b5; font-size:.66rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
+    .gaita-season-heading h2 { margin:0; color:#fff; font-size:clamp(1.25rem,2.7vw,1.8rem); }
+    .gaita-season-heading h2 span { color:#ffe28c; }
+    .gaita-season-body { display:grid; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); gap:20px; align-items:center; padding:18px; }
+    .gaita-visual { display:flex; align-items:flex-end; min-height:155px; padding:15px; border-radius:15px; color:#fff; font-size:.75rem; font-weight:900; letter-spacing:.12em; background:linear-gradient(0deg,rgba(8,20,30,.8),rgba(8,20,30,.05)),radial-gradient(circle at 75% 20%,rgba(255,204,82,.7),transparent 30%),linear-gradient(135deg,#783b14,#d88724 48%,#402615); }
+    .gaita-copy h3 { margin:0 0 7px; font-size:1.35rem; }
+    .gaita-copy p { margin:0 0 8px; color:#475467; line-height:1.55; }
+    .gaita-topics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0 18px 18px; }
+    .gaita-topics article { padding:12px; border:1px solid #f0dfcd; border-radius:13px; background:rgba(255,255,255,.82); }
+    .gaita-topics strong,.gaita-topics span { display:block; }
+    .gaita-topics strong { margin-bottom:5px; color:#b83b2d; }
+    .gaita-topics span { color:var(--muted); font-size:.86rem; line-height:1.45; }
+    .quick-links { order:4; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .quick-links a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:88px; padding:12px; border:1px solid #f0e2d4; border-radius:16px; color:var(--ink); background:#fffdfa; box-shadow:0 7px 18px rgba(49,39,23,.06); text-align:center; text-decoration:none; font-weight:800; }
+    .quick-links a span { color:#ed5a16; font-size:1.65rem; }
+    .feature-info-section,.disco-section,.programming-section { width:100%; max-width:none; margin:0; overflow:hidden; border:1px solid #f0e2d4; border-radius:20px; background:rgba(255,255,255,.9); box-shadow:0 8px 22px rgba(49,39,23,.06); }
+    #latin-efemerides { order:5; }
+    #latin-news { order:6; }
+    .disco-section { order:7; padding-bottom:16px; }
+    .programming-section { order:8; padding-bottom:15px; }
+    .section-banner-heading { padding:11px 17px; }
+    .section-banner-heading > span { font-size:1.5rem; }
+    .section-banner-heading h2 { margin:0; color:#fff; font-size:1.22rem; }
+    .editorial-card { display:grid; grid-template-columns:150px minmax(0,1fr); gap:18px; align-items:center; padding:17px; }
+    .editorial-art { display:flex; align-items:flex-end; justify-content:center; min-height:125px; padding:12px; border-radius:13px; color:#fff; font-weight:950; letter-spacing:.08em; text-align:center; background:linear-gradient(145deg,#17243b,#d94332 60%,#f28a16); }
+    .editorial-art-orquesta { background:linear-gradient(145deg,#17243b,#a64c16 55%,#f2a22c); }
+    .editorial-date { margin:0 0 4px; color:#d94332; font-weight:850; }
+    .editorial-card h3 { margin:0 0 6px; font-size:1.2rem; }
+    .editorial-card p:not(.editorial-date) { margin:0 0 6px; color:#475467; line-height:1.5; }
+    .editorial-card .editorial-names { color:#9b452b; font-size:.88rem; font-weight:700; }
+    .featured-album { padding:0 0 12px; }
+    .featured-album > .section-heading { display:none; }
+    .featured-album-card { padding:18px 20px 0; gap:20px; }
+    .featured-album-cover { width:clamp(130px,18vw,190px); }
+    .featured-album-copy h3 { font-size:1.45rem; }
+    .featured-album-copy p:not(.featured-album-genre) { font-size:1rem; }
+    .album-context { margin-top:8px !important; color:var(--muted); font-size:.9rem !important; }
+    .programming-section > p { margin:15px 18px 0; color:var(--muted); line-height:1.55; }
+    .site-footer { margin-top:0; padding:22px 18px; color:#fff; background:#101923; text-align:center; }
+    .footer-brand { color:#fff; font-size:1.5rem; font-weight:950; }
+    .footer-brand span { display:block; color:#ffb44d; font-size:.95rem; }
+    .site-footer p { margin:12px 0 0; color:#d4dbe4; font-size:.84rem; }
+    @media(max-width:700px) {
+      .wrap { width:min(100% - 24px, 620px); }
+      .site-header { padding:10px 0; }
+      .brand-redesigned { flex-direction:row; justify-content:space-between; gap:8px; }
+      .brand-redesigned > img { width:min(48%,190px); max-height:76px; }
+      .brand-redesigned .clock-group { align-items:flex-end; margin:0; }
+      .brand-redesigned .clocks-heading { font-size:.58rem; }
+      .brand-redesigned .clocks { gap:5px; }
+      .brand-redesigned .clock { min-width:0; padding:6px 7px; }
+      .brand-redesigned .clock-label { font-size:.54rem; }
+      .brand-redesigned .clock-time { font-size:.9rem; }
+      .main-redesigned { gap:13px; padding-top:5px; }
+      .player-hero { padding:14px 13px; border-radius:18px; }
+      .player-topline { margin-bottom:10px; }
+      .player-station { font-size:.58rem; text-align:right; }
+      .player-hero .live { padding:6px 9px; font-size:.65rem; }
+      .player-feature-row { grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-bottom:10px; }
+      #current-track { gap:9px; }
+      #current-track img,#current-track .cover-placeholder { width:70px; height:70px; flex-basis:70px; }
+      #current-track .track-title { font-size:1rem; }
+      #current-track .track-meta { font-size:.82rem; }
+      .player-hero .latina-vu-wrap { gap:7px; padding:7px 8px; }
+      .player-hero .latina-vu-bars { width:12px; height:78px; }
+      .latina-vu-caption { display:none; }
+      .player-hero .audio-shell { padding:5px 7px; }
+      .player-hero audio { height:42px; }
+      .player-hero .genres { gap:6px; margin-top:9px; }
+      .player-hero .genre { padding:6px 9px; font-size:.72rem; }
+      .history-section { padding:13px 12px 10px; border-radius:16px; }
+      .history-section .history-grid { grid-template-columns:1fr; gap:0; }
+      .history-section .track-card { gap:10px; }
+      .history-section .track-card img,.history-section .cover-placeholder { width:48px; height:48px; flex-basis:48px; }
+      .section-side-note { font-size:.7rem; }
+      .gaita-season-heading { padding:10px 12px; }
+      .gaita-season-heading h2 { font-size:1.1rem; }
+      .gaita-season-heading h2 span { display:block; font-size:.88rem; }
+      .gaita-season-body { grid-template-columns:1fr; gap:12px; padding:12px; }
+      .gaita-visual { min-height:125px; }
+      .gaita-copy h3 { font-size:1.12rem; }
+      .gaita-copy p { font-size:.9rem; }
+      .gaita-topics { grid-template-columns:1fr; gap:7px; padding:0 12px 12px; }
+      .gaita-topics article { padding:9px 11px; }
+      .quick-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .quick-links a { min-height:74px; font-size:.85rem; }
+      .quick-links a span { font-size:1.35rem; }
+      .editorial-card { grid-template-columns:100px minmax(0,1fr); gap:12px; padding:12px; }
+      .editorial-art { min-height:105px; font-size:.8rem; }
+      .editorial-card h3 { font-size:1rem; }
+      .editorial-card p:not(.editorial-date) { font-size:.84rem; }
+      .section-banner-heading { padding:10px 13px; }
+      .section-banner-heading h2 { font-size:1.05rem; }
+      .featured-album-card { gap:12px; padding:13px 12px 0; }
+      .featured-album-cover { width:116px; }
+      .featured-album-copy h3 { font-size:1.15rem; }
+      .featured-album-copy p:not(.featured-album-genre) { font-size:.88rem; }
+      .album-context { font-size:.8rem !important; }
+    }
+    @media(max-width:370px) {
+      .brand-redesigned > img { width:42%; }
+      .brand-redesigned .clock-time { font-size:.8rem; }
+      #current-track img,#current-track .cover-placeholder { width:58px; height:58px; flex-basis:58px; }
+      .player-hero .latina-vu-bars { height:65px; }
+    }
+
+  
+    /* Ajuste exclusivo de cabecera: frase a la izquierda, logo centrado y relojes a la derecha */
+    .header-three-part {
+      display: grid !important;
+      grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+      align-items: center;
+      gap: 22px;
+      min-height: 132px;
+    }
+    .header-three-part .brand-tagline {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-right: 22px;
+      border-right: 1px solid rgba(242,138,22,.55);
+      color: #172b45;
+      font-size: clamp(1.05rem, 1.55vw, 1.42rem);
+      font-weight: 850;
+      font-style: italic;
+      line-height: 1.18;
+      letter-spacing: -.025em;
+    }
+    .header-three-part .tagline-wave {
+      display: flex; align-items: center; gap: 3px; height: 38px; flex: 0 0 auto;
+    }
+    .header-three-part .tagline-wave i {
+      display: block; width: 4px; border-radius: 4px;
+      background: linear-gradient(180deg,#ffb52e,#f06a16);
+    }
+    .header-three-part .tagline-wave i:nth-child(1),
+    .header-three-part .tagline-wave i:nth-child(7) { height: 12px; }
+    .header-three-part .tagline-wave i:nth-child(2),
+    .header-three-part .tagline-wave i:nth-child(6) { height: 23px; }
+    .header-three-part .tagline-wave i:nth-child(3),
+    .header-three-part .tagline-wave i:nth-child(5) { height: 33px; }
+    .header-three-part .tagline-wave i:nth-child(4) { height: 38px; }
+    .header-three-part > img {
+      grid-column: 2; justify-self: center;
+      width: clamp(270px, 31vw, 370px); max-height: 132px;
+      object-fit: contain;
+    }
+    .header-three-part .clock-group {
+      grid-column: 3; justify-self: end; align-items: center;
+      padding-left: 22px; border-left: 1px solid rgba(242,138,22,.55);
+    }
+    @media (max-width: 700px) {
+      .header-three-part {
+        grid-template-columns: minmax(0,1fr) auto;
+        min-height: 0; gap: 8px;
+      }
+      .header-three-part .brand-tagline { display: none; }
+      .header-three-part > img {
+        grid-column: 1; justify-self: start;
+        width: min(46vw,180px); max-height: 76px;
+      }
+      .header-three-part .clock-group {
+        grid-column: 2; justify-self: end; padding-left: 0; border-left: 0;
+      }
+    }
+    @media (max-width: 370px) {
+      .header-three-part > img { width: min(41vw,150px); }
+      .header-three-part .clock-time { font-size: .78rem; }
+    }
+
   </style>
 </head>
 <body>
   <div class="topline"></div>
-  <header>
-    <div class="wrap brand">
+  <header class="site-header">
+    <div class="wrap brand brand-redesigned header-three-part">
+      <div class="brand-tagline" aria-label="Salsa, merengue y sabor venezolano">
+        <span class="tagline-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Salsa, merengue<br>y sabor venezolano</span>
+      </div>
       <img src="logo.png" alt="Logo de MG Radio Latina">
-      <div class="brand-copy">
-        <p class="eyebrow">Circuito MG de Venezuela</p>
-        <p class="slogan">¡Suena sabroso!</p>
-        <p class="intro">La alegría de nuestra música, estés donde estés.</p>
-      </div>
-    <div class="clock-group" aria-label="Hora en Venezuela y España">
-      <p class="clocks-heading">Hora:</p>
-      <div class="clocks">
-        <div class="clock">
-          <span class="clock-label">Venezuela</span>
-          <time class="clock-time" id="time-venezuela">--:--:--</time>
-        </div>
-        <div class="clock">
-          <span class="clock-label">España</span>
-          <time class="clock-time" id="time-spain">--:--:--</time>
+      <div class="clock-group" aria-label="Hora en Venezuela y España">
+        <p class="clocks-heading">Hora en vivo</p>
+        <div class="clocks">
+          <div class="clock"><span class="clock-label">Venezuela</span><time class="clock-time" id="time-venezuela">--:--:--</time></div>
+          <div class="clock"><span class="clock-label">España</span><time class="clock-time" id="time-spain">--:--:--</time></div>
         </div>
       </div>
-    </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="radio-layout">
-      <div class="left-column">
-        <section class="season-banner wrap" aria-label="Mensaje especial de Navidad">
-    <div class="season-copy">
-      <p class="season-kicker">Especial de Navidad y fin de año</p>
-      <p class="season-message" id="season-message" aria-live="polite">Esta Navidad, la música de fin de año <strong>suena por MG Radio Latina.</strong></p>
-      <div class="season-decor" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span></div>
-    </div>
-
-    </section>
-                <section class="content-section" aria-labelledby="history-heading">
-          <h2 class="section-heading" id="history-heading">Lo que ha sonado</h2>
-          <p class="section-intro">Historial de reproducción con las carátulas disponibles.</p>
-          <div class="history-grid" id="history-list">
-            <div class="track-card"><div class="cover-placeholder" aria-hidden="true">MG</div><div class="track-copy"><p class="track-title">Cargando historial…</p></div></div>
-          </div>
-          <p class="history-status" id="history-status" aria-live="polite"></p>
-        </section>
-      </div>
-      <section class="player-card" aria-label="Reproductor de MG Radio Latina">
-        <div class="live"><span class="live-dot"></span> EN DIRECTO</div>
-        <h2>Escucha MG Radio Latina</h2>
-        <p class="sub">Dale al play y disfruta del sabor de nuestra música.</p>
-        <div class="audio-shell">
-          <audio id="mg-latina-audio" controls preload="none" playsinline crossorigin="anonymous">
-            <source src="https://mpc.myradiostream.eu/stream/mgradiolatina" type="audio/mpeg">
-            Tu navegador no admite la reproducción de audio.
-          </audio>
-          <div class="station-line">
-            <span>MG Radio Latina</span>
-            <span>¡Suena sabroso!</span>
+  <main class="wrap main-redesigned">
+    <section class="player-card player-hero" aria-label="Reproductor de MG Radio Latina">
+      <div class="player-topline"><span class="live"><span class="live-dot"></span> EN DIRECTO</span><span class="player-station">MG RADIO LATINA · ¡SUENA SABROSO!</span></div>
+      <div class="player-feature-row">
+        <div class="now-playing-panel" aria-label="Ahora suena">
+          <p class="now-playing-kicker">Ahora suena</p>
+          <div class="track-card current-track-card" id="current-track">
+            <div class="cover-placeholder" aria-hidden="true">MG</div>
+            <div class="track-copy"><p class="track-title" id="current-title">Conectando con la emisora…</p><p class="track-meta" id="current-meta">Información musical en directo</p></div>
           </div>
         </div>
         <div class="latina-vu-wrap" aria-label="Vúmetros estéreo que analizan el audio">
@@ -540,73 +719,63 @@
           <div class="latina-vu-channel"><span class="latina-vu-label">R</span><div class="latina-vu-bars" id="latina-vu-right"></div></div>
           <span class="latina-vu-caption" id="latina-vu-status" aria-live="polite">VU · ESTÉREO</span>
         </div>
-        <div class="genres" aria-label="Estilos musicales">
-          <span class="genre">Salsa</span>
-          <span class="genre">Merengue</span>
-          <span class="genre">Música venezolana</span>
-          <span class="genre">Ritmos tropicales</span>
-        </div>
-        <p class="note">Una emisora del Circuito MG de Venezuela.</p>
-      </section>
-
-      <aside class="radio-side">
-        <section class="content-section" aria-labelledby="now-playing-heading">
-          <h2 class="section-heading" id="now-playing-heading">Ahora suena</h2>
-          <p class="section-intro">La música que está sonando en MG Radio Latina.</p>
-          <div class="track-card" id="current-track">
-            <div class="cover-placeholder" aria-hidden="true">MG</div>
-            <div class="track-copy">
-              <p class="track-title" id="current-title">Conectando con la emisora…</p>
-              <p class="track-meta" id="current-meta">Información musical en directo</p>
-            </div>
-          </div>
-        </section>
-
-
-        <section class="content-section featured-album" aria-labelledby="featured-album-heading">
-          <h2 class="section-heading" id="featured-album-heading">Álbum destacado</h2>
-          <div class="featured-album-card" aria-live="polite">
-            <img class="featured-album-cover" id="featured-album-cover"
-              src="https://media.s-bol.com/RPyr53xYvJ4z/G6OXgQ/1200x1183.jpg"
-              alt="Portada del álbum Bachata Rosa de Juan Luis Guerra 4.40" loading="lazy">
-            <div class="featured-album-copy">
-              <p class="featured-album-genre" id="featured-album-genre">Merengue · Bachata</p>
-              <h3 id="featured-album-title">Bachata Rosa</h3>
-              <p id="featured-album-artist">Juan Luis Guerra 4.40</p>
-              <span id="featured-album-year">1990</span>
-            </div>
-          </div>
-          <div class="featured-album-dots" id="featured-album-dots" aria-label="Álbumes destacados">
-<span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-        </section>
-      </aside>
-    </div>
-
-    <section class="content-section" aria-labelledby="reviews-heading">
-      <h2 class="section-heading" id="reviews-heading">El rincón de la música latina</h2>
-      <p class="section-intro">Historias, voces y canciones que forman parte de nuestra memoria musical.</p>
-      <div class="review-grid" id="latin-review-grid">
-        <article class="review-card">
-          <p class="review-tag">Salsa · Una voz inolvidable</p>
-          <h3>Celia Cruz: energía que no envejece</h3>
-          <p>Su manera de interpretar convirtió cada canción en una celebración. Una voz poderosa, llena de personalidad, que sigue invitando a cantar y bailar.</p>
-        </article>
-        <article class="review-card">
-          <p class="review-tag">Salsa · Sabor venezolano</p>
-          <h3>Oscar D’León: el bajo también canta</h3>
-          <p>Con ritmo, carisma y una presencia escénica inconfundible, ayudó a llevar el sonido salsero venezolano a escenarios de todo el mundo.</p>
-        </article>
-        <article class="review-card">
-          <p class="review-tag">Música venezolana · Tradición</p>
-          <h3>La gaita: sonido de Navidad</h3>
-          <p>Entre furros, tamboras y voces corales, la gaita reúne recuerdos familiares y espíritu festivo. Es uno de los sonidos que anuncian la Navidad venezolana.</p>
-        </article>
       </div>
+      <div class="audio-shell">
+        <audio id="mg-latina-audio" controls preload="none" playsinline crossorigin="anonymous">
+          <source src="https://mpc.myradiostream.eu/stream/mgradiolatina" type="audio/mpeg">
+          Tu navegador no admite la reproducción de audio.
+        </audio>
+      </div>
+      <div class="genres" aria-label="Estilos musicales"><span class="genre">Salsa</span><span class="genre">Merengue</span><span class="genre">Gaita zuliana</span><span class="genre">Música bailable</span></div>
     </section>
+
+    <section class="content-section history-section" aria-labelledby="history-heading">
+      <div class="section-title-row"><h2 class="section-heading" id="history-heading">♫ Lo que ha sonado</h2><span class="section-side-note">Historial reciente</span></div>
+      <div class="history-grid" id="history-list">
+        <div class="track-card"><div class="cover-placeholder" aria-hidden="true">MG</div><div class="track-copy"><p class="track-title">Cargando historial…</p></div></div>
+      </div>
+      <p class="history-status" id="history-status" aria-live="polite"></p>
+    </section>
+
+    <section class="gaita-season-section" aria-labelledby="gaita-season-heading">
+      <div class="gaita-season-heading"><span class="gaita-icon">♫</span><div><p class="section-eyebrow">Especial de diciembre · Tradición zuliana</p><h2 id="gaita-season-heading">Temporada de Gaitas <span>y Gaitas Navideñas</span></h2></div></div>
+      <div class="gaita-season-body">
+        <div class="gaita-visual" role="img" aria-label="Instrumentos tradicionales de la gaita zuliana: furro, tambora y cuatro"><span>FURRO · TAMBORA · CUATRO</span></div>
+        <div class="gaita-copy"><h3>El sabor de la Navidad zuliana</h3><p>En diciembre, MG Radio Latina celebra la música que reúne a Venezuela: gaitas tradicionales, parrandas, furros, tamboras y las voces que forman parte de nuestra memoria.</p><p>Un recorrido por gaiteros inolvidables, agrupaciones históricas y gaitas navideñas de ayer y hoy.</p></div>
+      </div>
+      <div class="gaita-topics"><article><strong>Gaiteros inolvidables</strong><span>Ricardo Aguirre, Astolfo Romero y grandes voces de la gaita</span></article><article><strong>Agrupaciones</strong><span>Cardenales del Éxito, Gran Coquivacoa, Maracaibo 15 y más</span></article><article><strong>Tradición zuliana</strong><span>La historia de sus instrumentos, parrandas y canciones</span></article></div>
+    </section>
+
+    <nav class="quick-links" aria-label="Secciones de MG Radio Latina">
+      <a href="#latin-efemerides"><span>▦</span>Efemérides latinas</a>
+      <a href="#latin-news"><span>▤</span>Noticias musicales</a>
+      <a href="#disco-destacado"><span>◉</span>Disco destacado</a>
+      <a href="#programacion"><span>♫</span>Programación</a>
+    </nav>
+
+    <section class="content-section feature-info-section" id="latin-efemerides" aria-labelledby="latin-efemerides-heading">
+      <div class="section-banner-heading"><span>▦</span><h2 id="latin-efemerides-heading">Efemérides Latinas</h2></div>
+      <article class="editorial-card"><div class="editorial-art editorial-art-merengue">MERENGUE</div><div><p class="editorial-date">Especial musical latino</p><h3>Los ritmos que hicieron bailar a generaciones</h3><p>Un espacio para recordar lanzamientos, grabaciones y momentos importantes de la salsa, el merengue, la música tropical y las orquestas bailables de Venezuela y el Caribe.</p><p class="editorial-names">Wilfrido Vargas · Las Chicas del Can · Elvis Crespo · Willie Colón · Rubén Blades · Rey Ruiz · Willie Chirino · Eddie Herrera · Pastor López · Billo’s y Los Melódicos.</p></div></article>
+    </section>
+
+    <section class="content-section feature-info-section" id="latin-news" aria-labelledby="latin-news-heading">
+      <div class="section-banner-heading"><span>▤</span><h2 id="latin-news-heading">Noticias Musicales</h2></div>
+      <article class="editorial-card"><div class="editorial-art editorial-art-orquesta">RITMO<br>LATINO</div><div><p class="editorial-date">Actualidad tropical y bailable</p><h3>Las orquestas y sus novedades</h3><p>Noticias, giras, lanzamientos, aniversarios y proyectos de intérpretes y agrupaciones de salsa, merengue, música tropical y música bailable venezolana.</p><p class="editorial-names">Un espacio dedicado a los sonidos que identifican a MG Radio Latina.</p></div></article>
+    </section>
+
+    <section class="content-section featured-album disco-section" id="disco-destacado" aria-labelledby="featured-album-heading">
+      <div class="section-banner-heading"><span>◉</span><h2 id="featured-album-heading">Disco destacado</h2></div>
+      <div class="featured-album-card" aria-live="polite">
+        <img class="featured-album-cover" id="featured-album-cover" src="https://media.s-bol.com/RPyr53xYvJ4z/G6OXgQ/1200x1183.jpg" alt="Portada del álbum Bachata Rosa de Juan Luis Guerra 4.40" loading="lazy">
+        <div class="featured-album-copy"><p class="featured-album-genre" id="featured-album-genre">Merengue · Bachata</p><h3 id="featured-album-title">Bachata Rosa</h3><p id="featured-album-artist">Juan Luis Guerra 4.40</p><span id="featured-album-year">1990</span><p class="album-context">Discos y grabaciones que forman parte de la historia de la música latina.</p></div>
+      </div>
+      <div class="featured-album-dots" id="featured-album-dots" aria-label="Discos destacados"><span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="content-section programming-section" id="programacion" aria-labelledby="programming-heading"><div class="section-banner-heading"><span>♫</span><h2 id="programming-heading">Nuestra programación</h2></div><p>Salsa, merengue, gaitas y música bailable durante toda la jornada. Próximamente, consulta aquí los horarios de cada espacio.</p></section>
   </main>
 
-  <footer class="wrap">© <span id="year"></span> <strong>MG Radio Latina</strong> · ¡Suena sabroso!</footer>
+  <footer class="site-footer"><div class="footer-brand">MG Radio Latina <span>¡Suena sabroso!</span></div><p>© <span id="year"></span> MG Radio Latina · Circuito MG de Venezuela. Todos los derechos reservados.</p></footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -1035,6 +1204,7 @@
   <script>
     (() => {
       const albums = [
+        { genre: "Salsa · Salsa romántica", title: "Rey Ruiz", artist: "Rey Ruiz", year: "1992", cover: "" },
         { genre: "Merengue · Bachata", title: "Bachata Rosa", artist: "Juan Luis Guerra 4.40", year: "1990", cover: "https://media.s-bol.com/RPyr53xYvJ4z/G6OXgQ/1200x1183.jpg" },
         { genre: "Salsa", title: "Siembra", artist: "Willie Colón & Rubén Blades", year: "1978", cover: "https://mylongplay.com/cdn/shop/products/SIEMBRA_d497e1d0-d274-43ff-a75f-064dc2b6f217_1200x1200.jpg?v=1629320180" },
         { genre: "Música venezolana", title: "Serenata Guayanesa Vol. 4", artist: "Serenata Guayanesa", year: "1978", cover: "https://i.ebayimg.com/images/g/R5kAAOSwsgNkh6ze/s-l1200.jpg" },
