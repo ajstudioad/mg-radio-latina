@@ -844,8 +844,8 @@
 
     function splitTrack(value) {
       if (value && typeof value === 'object') {
-        const artist = String(value.artist || value.artistName || '').trim();
-        const title = String(value.title || value.track || value.trackName || '').trim();
+        const artist = String(value.artist || value.artistName || value.artist_name || value.performer || '').trim();
+        const title = String(value.title || value.track || value.trackName || value.track_name || value.song || value.name || '').trim();
         if (artist || title) return { artist, title: title || 'Información no disponible' };
       }
       const text = String(value || '').trim();
@@ -860,6 +860,34 @@
     function safeCoverUrl(value) {
       const cover = String(value || '').trim();
       return /^https?:\/\//i.test(cover) ? cover : '';
+    }
+
+    // MediaCP puede incluir la carátula como URL dentro del registro musical.
+    // Se contemplan nombres habituales y objetos anidados, sin aceptar rutas locales.
+    function getDirectTrackCover(item) {
+      if (!item || typeof item !== 'object') return '';
+      const keys = ['artworkUrl', 'artwork_url', 'artwork', 'coverUrl', 'cover_url', 'cover',
+        'imageUrl', 'image_url', 'image', 'albumArt', 'album_art', 'albumart', 'thumbnail', 'thumb'];
+      for (const key of keys) {
+        const value = item[key];
+        if (typeof value === 'string' && safeCoverUrl(value)) return safeCoverUrl(value);
+        if (value && typeof value === 'object') {
+          const nested = safeCoverUrl(value.url || value.src || value.href);
+          if (nested) return nested;
+        }
+      }
+      for (const key of ['track', 'song', 'nowplaying', 'metadata', 'media', 'album']) {
+        if (item[key] && typeof item[key] === 'object') {
+          const nested = getDirectTrackCover(item[key]);
+          if (nested) return nested;
+        }
+      }
+      return '';
+    }
+
+    function trackLabel(value) {
+      const track = splitTrack(value);
+      return [track.artist, track.title].filter(Boolean).join(' - ').trim();
     }
 
     async function findTrackCover(track) {
@@ -955,29 +983,30 @@
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
 
-        // Canción actual: la portada solo se muestra si coincide exactamente con los metadatos.
-        const nowPlaying = String(data.nowplaying || '').trim();
+        // La respuesta puede traer nowplaying como texto o como objeto con carátula.
+        const nowPlayingValue = data.nowplaying || data.now_playing || data.current_track || '';
+        const nowPlaying = trackLabel(nowPlayingValue);
         if (nowPlaying && nowPlaying !== lastNowPlaying) {
-          const current = splitTrack(nowPlaying);
-          const replacement = makeTrackCard(current, '', true);
+          const current = splitTrack(nowPlayingValue);
+          const directCover = getDirectTrackCover(nowPlayingValue);
+          const replacement = makeTrackCard(current, directCover, true);
           currentTrack.replaceWith(replacement);
           currentTrack = replacement;
           lastNowPlaying = nowPlaying;
-          {
+          if (!directCover) {
             const img = replacement.querySelector('img');
             addHistoryCover(img, current, '');
           }
         }
 
-        // MediaCP entrega trackhistory aunque el reproductor del visitante esté pausado.
-        const rawTracks = Array.isArray(data.trackhistory) ? data.trackhistory : [];
-        // No usamos carátulas genéricas del servidor: pueden pertenecer a otra canción.
-        const covers = [];
+        // Se conservan los objetos que MediaCP pueda entregar, no solo cadenas.
+        const rawTracks = Array.isArray(data.trackhistory) ? data.trackhistory :
+          (Array.isArray(data.track_history) ? data.track_history : []);
         const currentKey = normalizeMusicText(nowPlaying);
         const seen = new Set();
         const visibleTracks = rawTracks
-          .map((item, index) => ({ item, index, raw: typeof item === 'string' ? item : '' }))
-          .filter(entry => entry.raw.trim() && !isNonMusicItem(entry.raw))
+          .map((item, index) => ({ item, index, raw: trackLabel(item) }))
+          .filter(entry => entry.raw && !isNonMusicItem(entry.raw))
           .filter(entry => {
             const key = normalizeMusicText(entry.raw);
             if (!key || key === currentKey || seen.has(key)) return false;
@@ -986,14 +1015,13 @@
           })
           .slice(0, 8);
 
-        const historySignature = visibleTracks.map(entry => entry.raw).join('|') +
-          '::' + visibleTracks.map(entry => safeCoverUrl(covers[entry.index])).join('|');
+        const historySignature = visibleTracks.map(entry => entry.raw + ':' + getDirectTrackCover(entry.item)).join('|');
         if (historySignature !== lastHistorySignature) {
           historyList.replaceChildren();
           if (visibleTracks.length) {
             visibleTracks.forEach(entry => {
-              const track = splitTrack(entry.raw);
-              const directCover = safeCoverUrl(covers[entry.index]);
+              const track = splitTrack(entry.item);
+              const directCover = getDirectTrackCover(entry.item);
               const card = makeTrackCard(track, directCover, false);
               historyList.appendChild(card);
               if (!directCover) {
