@@ -678,8 +678,15 @@
       }
     }
     @media (max-width: 370px) {
-      .header-three-part > img { width: min(41vw,150px); }
+      .header-three-part > img { width: min(49vw,180px); max-height: 92px; }
       .header-three-part .clock-time { font-size: .78rem; }
+    }
+    /* Único ajuste visual adicional: mayor presencia del logo sin alterar el resto. */
+    @media (min-width: 701px) {
+      .header-three-part > img { width: clamp(300px, 34vw, 400px); max-height: 165px; }
+    }
+    @media (max-width: 700px) {
+      .header-three-part > img { width: min(54vw, 215px); max-height: 92px; }
     }
 
   </style>
@@ -755,7 +762,7 @@
 
     <section class="content-section feature-info-section" id="latin-efemerides" aria-labelledby="latin-efemerides-heading">
       <div class="section-banner-heading"><span>▦</span><h2 id="latin-efemerides-heading">Efemérides Latinas</h2></div>
-      <article class="editorial-card"><div class="editorial-art editorial-art-merengue">MERENGUE</div><div><p class="editorial-date">Especial musical latino</p><h3>Los ritmos que hicieron bailar a generaciones</h3><p>Un espacio para recordar lanzamientos, grabaciones y momentos importantes de la salsa, el merengue, la música tropical y las orquestas bailables de Venezuela y el Caribe.</p><p class="editorial-names">Wilfrido Vargas · Las Chicas del Can · Elvis Crespo · Willie Colón · Rubén Blades · Rey Ruiz · Willie Chirino · Eddie Herrera · Pastor López · Billo’s y Los Melódicos.</p></div></article>
+      <article class="editorial-card" id="daily-latin-efemeride" aria-live="polite"><div class="editorial-art editorial-art-merengue" id="latin-efemeride-art">SALSA<br>MERENGUE</div><div><p class="editorial-date" id="latin-efemeride-date">Efeméride musical del día</p><h3 id="latin-efemeride-title">La historia de la música latina</h3><p id="latin-efemeride-description">Cada día recordamos acontecimientos y figuras de la salsa, el merengue, la música tropical y la música bailable venezolana.</p><p class="editorial-names" id="latin-efemeride-extra">Wilfrido Vargas · Las Chicas del Can · Elvis Crespo · Willie Colón · Rubén Blades · Rey Ruiz · Willie Chirino · Eddie Herrera · Pastor López · Billo’s y Los Melódicos.</p></div></article>
     </section>
 
     <section class="content-section feature-info-section" id="latin-news" aria-labelledby="latin-news-heading">
@@ -836,14 +843,15 @@
       if (value && typeof value === 'object') {
         const artist = String(value.artist || value.artistName || '').trim();
         const title = String(value.title || value.track || value.trackName || '').trim();
-        if (artist || title) return { artist: artist || 'MG Radio Latina', title: title || 'Información no disponible' };
+        if (artist || title) return { artist, title: title || 'Información no disponible' };
       }
       const text = String(value || '').trim();
       const parts = text.split(/\s[-–—]\s/);
       if (parts.length >= 2) {
         return { artist: parts[0].trim(), title: parts.slice(1).join(' - ').trim() };
       }
-      return { artist: 'MG Radio Latina', title: text || 'Información no disponible' };
+      // Si el servidor solo entrega un título, no inventamos el intérprete.
+      return { artist: '', title: text || 'Información no disponible' };
     }
 
     function safeCoverUrl(value) {
@@ -852,7 +860,11 @@
     }
 
     async function findTrackCover(track) {
-      const query = [track.artist, track.title].filter(Boolean).join(' ').trim();
+      const artistName = String(track.artist || '').trim();
+      const trackName = String(track.title || '').trim();
+      // Sin artista y título identificables, no hacemos búsquedas aproximadas.
+      if (!artistName || !trackName || trackName.length < 3 || normalizeMusicText(artistName) === 'mg radio latina') return '';
+      const query = [artistName, trackName].join(' ').trim();
       const key = normalizeMusicText(query);
       if (!key) return '';
       if (coverCache.has(key)) return coverCache.get(key);
@@ -861,24 +873,20 @@
       const request = (async () => {
         try {
           const url = 'https://itunes.apple.com/search?term=' +
-            encodeURIComponent(query) + '&media=music&entity=song&country=VE&limit=8';
+            encodeURIComponent(query) + '&media=music&entity=song&country=VE&limit=12';
           const response = await fetch(url, { cache: 'force-cache' });
           if (!response.ok) return '';
           const data = await response.json();
           const results = Array.isArray(data.results) ? data.results : [];
-          const wantedArtist = normalizeMusicText(track.artist);
-          const wantedTitle = normalizeMusicText(track.title);
-          const match = results
-            .filter(item => item.artworkUrl100 && item.trackName && item.artistName)
-            .map(item => {
-              const artist = normalizeMusicText(item.artistName);
-              const title = normalizeMusicText(item.trackName);
-              const artistMatch = wantedArtist && (artist.includes(wantedArtist) || wantedArtist.includes(artist));
-              const titleMatch = wantedTitle && (title === wantedTitle || title.startsWith(wantedTitle + ' ') || wantedTitle.startsWith(title + ' '));
-              return { item, score: (artistMatch ? 2 : 0) + (titleMatch ? 3 : 0) };
-            })
-            .filter(entry => entry.score >= 4)
-            .sort((a, b) => b.score - a.score)[0]?.item;
+          const wantedArtist = normalizeMusicText(artistName);
+          const wantedTitle = normalizeMusicText(trackName);
+          // Solo aceptamos coincidencia exacta de intérprete y canción.
+          // Una coincidencia aproximada puede mostrar la portada de otro artista.
+          const match = results.find(item =>
+            item.artworkUrl100 && item.trackName && item.artistName &&
+            normalizeMusicText(item.artistName) === wantedArtist &&
+            normalizeMusicText(item.trackName) === wantedTitle
+          );
           const cover = match ? match.artworkUrl100.replace('100x100bb', '300x300bb') : '';
           coverCache.set(key, cover);
           return cover;
@@ -912,7 +920,7 @@
       title.textContent = track.title;
       const meta = document.createElement('p');
       meta.className = 'track-meta';
-      meta.textContent = track.artist;
+      meta.textContent = track.artist || 'Intérprete no identificado';
       copy.append(title, meta);
       card.appendChild(copy);
       if (current) card.id = 'current-track';
@@ -944,16 +952,15 @@
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
 
-        // Canción actual: coverart es la portada publicada por MediaCP.
+        // Canción actual: la portada solo se muestra si coincide exactamente con los metadatos.
         const nowPlaying = String(data.nowplaying || '').trim();
         if (nowPlaying && nowPlaying !== lastNowPlaying) {
           const current = splitTrack(nowPlaying);
-          const directCover = safeCoverUrl(data.coverart);
-          const replacement = makeTrackCard(current, directCover, true);
+          const replacement = makeTrackCard(current, '', true);
           currentTrack.replaceWith(replacement);
           currentTrack = replacement;
           lastNowPlaying = nowPlaying;
-          if (!directCover) {
+          {
             const img = replacement.querySelector('img');
             addHistoryCover(img, current, '');
           }
@@ -961,11 +968,8 @@
 
         // MediaCP entrega trackhistory aunque el reproductor del visitante esté pausado.
         const rawTracks = Array.isArray(data.trackhistory) ? data.trackhistory : [];
-        const coverKey = Object.keys(data).find(key =>
-          /cover|artwork|history.*image|image.*history/i.test(key) &&
-          Array.isArray(data[key])
-        );
-        const covers = coverKey ? data[coverKey] : [];
+        // No usamos carátulas genéricas del servidor: pueden pertenecer a otra canción.
+        const covers = [];
         const currentKey = normalizeMusicText(nowPlaying);
         const seen = new Set();
         const visibleTracks = rawTracks
@@ -1283,6 +1287,47 @@
         current = (current + 1) % albums.length;
         show(current);
       }, 7000);
+    })();
+  </script>
+
+  <script>
+    // Efemérides latinas: calendario editorial por fecha local. Solo se muestran
+    // acontecimientos documentados de salsa, merengue y música tropical/bailable.
+    (function () {
+      const entries = {
+        '12-02': { title: 'Pete “El Conde” Rodríguez', desc: 'El 2 de diciembre de 2000 falleció en Nueva York el gran sonero puertorriqueño. Fue el primer cantante de Fania Records y una voz fundamental de la salsa.', extra: 'Salsa · Fania Records · Johnny Pacheco', kind: 'SALSA' },
+        '12-03': { title: 'El Sonero Clásico del Caribe', desc: 'El 3 de diciembre de 1976 se fundó en Caracas esta agrupación dedicada a preservar y difundir los sonidos tradicionales del Caribe.', extra: 'Tradición caribeña · Venezuela', kind: 'MÚSICA TROPICAL' },
+        '12-04': { title: 'Los Van Van: el Tren del Sabor', desc: 'La agrupación cubana Los Van Van fue fundada en La Habana el 4 de diciembre de 1969 por Juan Formell. Su sonido marcó la música bailable cubana.', extra: 'Songo · Timba · Música bailable', kind: 'MÚSICA BAILABLE' },
+        '12-06': { title: 'Justo Betancourt y Rafael Ithier', desc: 'Un 6 de diciembre nació en 1940 el sonero Justo Betancourt. En 2025, ese mismo día, falleció Rafael Ithier, fundador y director musical de El Gran Combo.', extra: 'Salsa · La Borincuba · El Gran Combo', kind: 'SALSA' },
+        '12-08': { title: 'Rubén González, maestro del piano', desc: 'El pianista y arreglista cubano Rubén González falleció el 8 de diciembre de 2003 en La Habana. Su interpretación quedó ligada al sonido del Buena Vista Social Club.', extra: 'Son cubano · Piano · Buena Vista Social Club', kind: 'SON CUBANO' },
+        '12-09': { title: 'Jairo Varela y Paquito Guzmán', desc: 'El 9 de diciembre recordamos dos figuras de la salsa: nació Jairo Varela en 1949, fundador del Grupo Niche, y falleció Paquito Guzmán en 2021, referente de la salsa romántica.', extra: 'Grupo Niche · Salsa romántica', kind: 'SALSA' },
+        '12-11': { title: 'Rafael Cortijo', desc: 'El 11 de diciembre de 1928 nació en Puerto Rico el percusionista y director Rafael Cortijo, figura esencial de Cortijo y su Combo y de la música afroantillana.', extra: 'Bomba · Plena · Cortijo y su Combo', kind: 'MÚSICA TROPICAL' },
+        '12-22': { title: 'José Alberto “El Canario”', desc: 'El 22 de diciembre de 1958 nació en Santo Domingo el sonero José Alberto “El Canario”, reconocido por su trayectoria en la salsa y su trabajo con La Típica 73.', extra: 'Salsa · Son · La Típica 73', kind: 'SALSA' },
+        '12-29': { title: 'Nelson González y sus Estrellas', desc: 'El 29 de diciembre de 1946 nació en Caracas Nelson González, arreglista y director de Nelson y sus Estrellas, agrupación muy querida por el público bailable.', extra: 'Salsa venezolana · Nelson y sus Estrellas', kind: 'SALSA VENEZOLANA' },
+        '12-30': { title: 'Arsenio Rodríguez', desc: 'El 30 de diciembre de 1970 falleció en Los Ángeles el músico cubano Arsenio Rodríguez, compositor y tresero decisivo en la evolución del son y los conjuntos que dieron forma a la salsa.', extra: 'Son montuno · Conjunto · Raíces de la salsa', kind: 'SON CUBANO' }
+      };
+      const dateEl = document.getElementById('latin-efemeride-date');
+      const titleEl = document.getElementById('latin-efemeride-title');
+      const descEl = document.getElementById('latin-efemeride-description');
+      const extraEl = document.getElementById('latin-efemeride-extra');
+      const artEl = document.getElementById('latin-efemeride-art');
+      if (!dateEl || !titleEl || !descEl || !extraEl || !artEl) return;
+      const now = new Date();
+      const key = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      const dateLabel = new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: 'long' }).format(now);
+      const entry = entries[key];
+      dateEl.textContent = dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1) + ' · Efeméride latina';
+      if (entry) {
+        titleEl.textContent = entry.title;
+        descEl.textContent = entry.desc;
+        extraEl.textContent = entry.extra;
+        artEl.textContent = entry.kind;
+      } else {
+        titleEl.textContent = 'La memoria musical sigue sonando';
+        descEl.textContent = 'Para esta fecha todavía no tenemos un acontecimiento latino suficientemente verificado en nuestro archivo. Preferimos no inventar aniversarios: seguimos ampliando el calendario con historias de la salsa, el merengue y la música bailable.';
+        extraEl.textContent = 'Salsa · Merengue · Música tropical · Ritmos bailables venezolanos';
+        artEl.textContent = 'ARCHIVO LATINO';
+      }
     })();
   </script>
 
