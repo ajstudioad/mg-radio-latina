@@ -988,7 +988,7 @@
         const nowPlaying = trackLabel(nowPlayingValue);
         if (nowPlaying && nowPlaying !== lastNowPlaying) {
           const current = splitTrack(nowPlayingValue);
-          const directCover = getDirectTrackCover(nowPlayingValue);
+          const directCover = safeCoverUrl(data.coverart) || getDirectTrackCover(nowPlayingValue);
           const replacement = makeTrackCard(current, directCover, true);
           currentTrack.replaceWith(replacement);
           currentTrack = replacement;
@@ -1002,6 +1002,9 @@
         // Se conservan los objetos que MediaCP pueda entregar, no solo cadenas.
         const rawTracks = Array.isArray(data.trackhistory) ? data.trackhistory :
           (Array.isArray(data.track_history) ? data.track_history : []);
+        // MediaCP entrega las portadas del historial en un array paralelo a trackhistory.
+        const historyCovers = Array.isArray(data.covers) ? data.covers : [];
+        const coverForEntry = entry => safeCoverUrl(historyCovers[entry.index]) || getDirectTrackCover(entry.item);
         const currentKey = normalizeMusicText(nowPlaying);
         const seen = new Set();
         const visibleTracks = rawTracks
@@ -1015,13 +1018,13 @@
           })
           .slice(0, 8);
 
-        const historySignature = visibleTracks.map(entry => entry.raw + ':' + getDirectTrackCover(entry.item)).join('|');
+        const historySignature = visibleTracks.map(entry => entry.raw + ':' + coverForEntry(entry)).join('|');
         if (historySignature !== lastHistorySignature) {
           historyList.replaceChildren();
           if (visibleTracks.length) {
             visibleTracks.forEach(entry => {
               const track = splitTrack(entry.item);
-              const directCover = getDirectTrackCover(entry.item);
+              const directCover = coverForEntry(entry);
               const card = makeTrackCard(track, directCover, false);
               historyList.appendChild(card);
               if (!directCover) {
