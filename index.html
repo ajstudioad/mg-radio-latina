@@ -971,6 +971,46 @@
     let lastNowPlaying = '';
     let lastHistorySignature = '';
 
+    // Envía a Android (pantalla de bloqueo) el tema y el intérprete actuales.
+    const latinaAudio = document.getElementById('mg-latina-audio');
+    let latestMediaTrack = null;
+
+    function updateLatinaLockScreen(track) {
+      if (!track || !('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+      const title = String(track.title || '').trim();
+      const artist = String(track.artist || '').trim();
+      if (!title) return;
+      latestMediaTrack = { title, artist };
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title,
+          artist: artist || 'MG Radio Latina',
+          album: 'MG Radio Latina · ¡Suena sabroso!',
+          artwork: [
+            { src: 'https://mgradiolatina.com/logo.png', sizes: '192x192', type: 'image/png' },
+            { src: 'https://mgradiolatina.com/logo.png', sizes: '512x512', type: 'image/png' }
+          ]
+        });
+      } catch (_) {}
+    }
+
+    if (latinaAudio && 'mediaSession' in navigator) {
+      latinaAudio.addEventListener('play', () => {
+        try { navigator.mediaSession.playbackState = 'playing'; } catch (_) {}
+        if (latestMediaTrack) updateLatinaLockScreen(latestMediaTrack);
+      });
+      latinaAudio.addEventListener('playing', () => {
+        try { navigator.mediaSession.playbackState = 'playing'; } catch (_) {}
+        if (latestMediaTrack) updateLatinaLockScreen(latestMediaTrack);
+      });
+      latinaAudio.addEventListener('pause', () => {
+        try { navigator.mediaSession.playbackState = 'paused'; } catch (_) {}
+      });
+      latinaAudio.addEventListener('ended', () => {
+        try { navigator.mediaSession.playbackState = 'none'; } catch (_) {}
+      });
+    }
+
     async function updateMusicInfo() {
       if (musicFetchInProgress) return;
       musicFetchInProgress = true;
@@ -989,6 +1029,7 @@
         // La respuesta puede traer nowplaying como texto o como objeto con carátula.
         const nowPlayingValue = data.nowplaying || data.now_playing || data.current_track || '';
         const nowPlaying = trackLabel(nowPlayingValue);
+        if (nowPlaying) updateLatinaLockScreen(splitTrack(nowPlayingValue));
         if (nowPlaying && nowPlaying !== lastNowPlaying) {
           const current = splitTrack(nowPlayingValue);
           const directCover = safeCoverUrl(data.coverart) || getDirectTrackCover(nowPlayingValue);
