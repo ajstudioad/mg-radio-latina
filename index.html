@@ -692,6 +692,89 @@
       .header-three-part > img { width: min(54vw, 215px); max-height: 92px; }
     }
 
+
+    /* Chat compacto integrado en el panel del reproductor, según el boceto aprobado */
+    .player-feature-row {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(330px,.92fr);
+      align-items:stretch;
+      gap:18px;
+      margin:14px 0 16px;
+    }
+    .player-now-group {
+      min-width:0;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;
+      gap:12px;
+    }
+    .player-now-group .now-playing-panel { min-width:0; }
+    .player-now-group #current-track { min-width:0; display:flex; align-items:center; gap:12px; }
+    .player-now-group #current-track .track-copy { min-width:0; }
+    .player-now-group #current-track .track-title,
+    .player-now-group #current-track .track-meta { overflow-wrap:anywhere; word-break:normal; }
+    .player-now-group .latina-vu-wrap { flex:0 0 auto; }
+    .listener-chat {
+      min-width:0; min-height:0; display:flex; flex-direction:column; overflow:hidden;
+      border:2px solid #e8b92e; border-radius:17px;
+      background:linear-gradient(145deg,#10243b,#0b1729 75%);
+      box-shadow:0 6px 16px rgba(0,0,0,.16);
+      color:#fff; text-align:left;
+    }
+    .chat-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px 7px; color:#fff; background:transparent; }
+    .chat-heading h2 { margin:0; color:#fff; font-size:1rem; letter-spacing:0; }
+    .chat-live { display:inline-flex; align-items:center; gap:5px; color:#9af0a9; font-size:.62rem; font-weight:900; letter-spacing:.06em; white-space:nowrap; }
+    .chat-live i { width:7px; height:7px; border-radius:50%; background:#20df63; box-shadow:0 0 0 3px #20df6330; }
+    .chat-subtitle { margin:0 12px 5px; color:#c4cfdd; font-size:.68rem; line-height:1.3; }
+    .chat-messages { display:flex; flex-direction:column; gap:6px; min-height:92px; max-height:126px; overflow:auto; padding:5px 10px 8px; }
+    .chat-message { padding:7px 9px; border:1px solid #34465c; border-radius:10px 10px 10px 3px; background:#1b3049; overflow-wrap:anywhere; }
+    .chat-message.admin-message { border-color:#9c7728; background:#26364a; }
+    .chat-message strong { display:block; margin-bottom:2px; color:#ffd46b; font-size:.7rem; }
+    .chat-message p { margin:0; color:#f2f5f8; font-size:.76rem; line-height:1.35; white-space:pre-wrap; }
+    .chat-empty { margin:auto 0; padding:12px 6px; color:#aebaca; font-size:.73rem; text-align:center; }
+    .chat-form { display:grid; grid-template-columns:minmax(0,.34fr) minmax(0,1fr) auto; align-items:center; gap:6px; margin-top:auto; padding:8px 9px; border-top:1px solid #34465c; background:#0b1729; }
+    .chat-form input,.chat-form textarea,.chat-admin input,.chat-admin textarea { width:100%; min-width:0; padding:8px 9px; border:1px solid #526176; border-radius:9px; outline:none; color:#17243b; background:#fff; font:inherit; font-size:.74rem; }
+    .chat-form textarea { min-height:35px; height:35px; resize:vertical; }
+    .chat-form input:focus,.chat-form textarea:focus,.chat-admin input:focus,.chat-admin textarea:focus { border-color:#edb82d; box-shadow:0 0 0 2px #f2c23b25; }
+    .chat-form button,.chat-admin button { min-height:35px; padding:7px 10px; border:0; border-radius:9px; color:#fff; background:linear-gradient(100deg,#d32225,#f07816); font:inherit; font-size:.72rem; font-weight:850; cursor:pointer; }
+    .chat-form button:disabled,.chat-admin button:disabled { opacity:.55; cursor:wait; }
+    .chat-feedback { grid-column:1/-1; min-height:1em; margin:0; color:#b8c5d5; font-size:.64rem; line-height:1.25; }
+    .chat-admin { display:none; margin:0 9px 8px; padding:7px 9px; border:1px dashed #607086; border-radius:9px; background:#14263d; }
+    body.chat-admin-access .chat-admin { display:block; }
+    .chat-admin summary { color:#ffd46b; font-size:.7rem; font-weight:800; cursor:pointer; }
+    .chat-admin-body { display:grid; gap:8px; padding-top:9px; }
+    .chat-admin h3 { margin:4px 0 0; color:#fff; font-size:.84rem; }
+    .admin-pending-list { display:grid; gap:7px; }
+    .admin-pending-item { padding:8px; border:1px solid #526176; border-radius:9px; background:#1b3049; }
+    .admin-pending-item strong { display:block; color:#ffd46b; font-size:.74rem; }
+    .admin-pending-item p { margin:4px 0 8px; color:#f2f5f8; font-size:.78rem; overflow-wrap:anywhere; }
+    .admin-actions { display:flex; flex-wrap:wrap; gap:6px; }
+    .admin-actions button { min-height:29px; padding:5px 8px; font-size:.7rem; }
+    .admin-actions .reject { background:#667085; }
+    .admin-actions .delete { background:#9b2c2c; }
+    .chat-admin-note { margin:0; color:#c4cfdd; font-size:.72rem; line-height:1.35; }
+    @media(max-width:900px) {
+      .player-feature-row { grid-template-columns:minmax(0,1fr) minmax(290px,.95fr); gap:12px; }
+      .player-now-group { gap:8px; }
+      .player-hero .latina-vu-wrap { gap:6px; padding:7px 8px; }
+      .player-hero .latina-vu-bars { width:12px; height:78px; }
+      .latina-vu-caption { display:none; }
+    }
+    @media(max-width:700px) {
+      .player-feature-row { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .player-now-group { grid-template-columns:minmax(0,1fr) auto; }
+      .listener-chat { width:100%; border-radius:14px; }
+      .chat-messages { min-height:78px; max-height:112px; }
+      .chat-form { grid-template-columns:minmax(0,.34fr) minmax(0,1fr) auto; }
+    }
+    @media(max-width:390px) {
+      .player-now-group { grid-template-columns:minmax(0,1fr) auto; gap:6px; }
+      .player-now-group #current-track img,.player-now-group #current-track .cover-placeholder { width:58px; height:58px; flex-basis:58px; }
+      .player-now-group .latina-vu-wrap { padding:6px; }
+      .chat-form { grid-template-columns:1fr auto; }
+      .chat-form input { grid-column:1/-1; }
+    }
+
   </style>
 </head>
 <body>
@@ -717,6 +800,7 @@
     <section class="player-card player-hero" aria-label="Reproductor de MG Radio Latina">
       <div class="player-topline"><span class="live"><span class="live-dot"></span> EN DIRECTO</span><span class="player-station">MG RADIO LATINA · ¡SUENA SABROSO!</span></div>
       <div class="player-feature-row">
+        <div class="player-now-group">
         <div class="now-playing-panel" aria-label="Ahora suena">
           <p class="now-playing-kicker">Ahora suena</p>
           <div class="track-card current-track-card" id="current-track">
@@ -729,6 +813,43 @@
           <div class="latina-vu-channel"><span class="latina-vu-label">R</span><div class="latina-vu-bars" id="latina-vu-right"></div></div>
           <span class="latina-vu-caption" id="latina-vu-status" aria-live="polite">VU · ESTÉREO</span>
         </div>
+        </div>
+    <section class="listener-chat" aria-labelledby="listener-chat-title">
+      <div class="chat-heading"><h2 id="listener-chat-title">Chat en vivo</h2><span class="chat-live"><i></i> EN DIRECTO</span></div>
+      <p class="chat-subtitle">Envía tu saludo o solicita una canción. Los mensajes aparecen cuando la emisora los apruebe.</p>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text"><p class="chat-empty">Conectando con el chat…</p></div>
+      <form class="chat-form" id="public-chat-form">
+        <input id="chat-name" name="name" type="text" minlength="2" maxlength="30" placeholder="Tu nombre" autocomplete="name" required>
+        <textarea id="chat-message" name="message" minlength="1" maxlength="300" placeholder="Escribe tu saludo o pide una canción…" required></textarea>
+        <input id="chat-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
+        <button id="chat-send" type="submit">Enviar mensaje</button>
+        <p class="chat-feedback" id="chat-feedback" aria-live="polite">Máximo 300 caracteres. Evita enviar el mismo mensaje varias veces.</p>
+      </form>
+      <details class="chat-admin">
+        <summary>Acceso privado de la emisora</summary>
+        <div class="chat-admin-body" id="chat-admin-login">
+          <p class="chat-admin-note">Solo administración. Inicia sesión con el correo autorizado para moderar y responder.</p>
+          <form id="chat-login-form">
+            <input id="chat-admin-email" type="email" value="ajstudiorecords@gmail.com" autocomplete="username" placeholder="Correo de administrador" required>
+            <input id="chat-admin-password" type="password" autocomplete="current-password" placeholder="Contraseña de Supabase" required>
+            <button type="submit">Entrar como administrador</button>
+          </form>
+          <p class="chat-feedback" id="chat-admin-login-feedback" aria-live="polite"></p>
+        </div>
+        <div class="chat-admin-body" id="chat-admin-panel" hidden>
+          <p class="chat-admin-note">Sesión de administración activa.</p>
+          <button type="button" id="chat-admin-logout">Cerrar sesión</button>
+          <h3>Mensajes del chat</h3>
+          <div class="admin-pending-list" id="chat-pending-list"><p class="chat-admin-note">Cargando…</p></div>
+          <h3>Responder a los oyentes</h3>
+          <form id="chat-reply-form">
+            <textarea id="chat-reply-message" maxlength="300" placeholder="Escribe una respuesta de la emisora…" required></textarea>
+            <button type="submit">Publicar respuesta</button>
+          </form>
+          <p class="chat-feedback" id="chat-admin-feedback" aria-live="polite"></p>
+        </div>
+      </details>
+    </section>
       </div>
       <div class="audio-shell">
         <audio id="mg-latina-audio" controls preload="none" playsinline crossorigin="anonymous">
@@ -738,6 +859,8 @@
       </div>
       <div class="genres" aria-label="Estilos musicales"><span class="genre">Salsa</span><span class="genre">Merengue</span><span class="genre">Gaita zuliana</span><span class="genre">Música bailable</span></div>
     </section>
+
+
 
     <section class="content-section history-section" aria-labelledby="history-heading">
       <div class="section-title-row"><h2 class="section-heading" id="history-heading">♫ Lo que ha sonado</h2><span class="section-side-note">Historial reciente</span></div>
@@ -786,6 +909,134 @@
   </main>
 
   <footer class="site-footer"><div class="footer-brand">MG Radio Latina <span>¡Suena sabroso!</span></div><p>© <span id="year"></span> MG Radio Latina · Circuito MG de Venezuela. Todos los derechos reservados.</p></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Chat en vivo. La seguridad real reside en las políticas RLS de Supabase.
+    (() => {
+      const SUPABASE_URL = 'https://gvedbzjawcwncmrteyqv.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_BvGqx0ZC4kty9-w9deEyQw_2JisdJ4L';
+      const ADMIN_UID = 'b0680fa8-728b-48d2-b53c-0c6ba905760b';
+      // El acceso administrativo solo se muestra en la ruta dedicada ?admin=1.
+      const adminAccessPage = new URLSearchParams(window.location.search).get('admin') === '1';
+      if (adminAccessPage) {
+        document.body.classList.add('chat-admin-access');
+        const adminDetails = document.querySelector('.chat-admin');
+        if (adminDetails) adminDetails.open = true;
+      }
+      const db = window.supabase && window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      const $ = id => document.getElementById(id);
+      if (!db) { $('chat-messages').innerHTML = '<p class="chat-empty">No se pudo cargar el servicio del chat. Recarga la página.</p>'; return; }
+
+      const messagesBox = $('chat-messages');
+      const feedback = $('chat-feedback');
+      const sendButton = $('chat-send');
+      let adminMode = false;
+      let refreshPendingTimer;
+
+      function safeText(tag, className, value) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        el.textContent = value == null ? '' : String(value);
+        return el;
+      }
+      function renderMessages(rows) {
+        messagesBox.replaceChildren();
+        if (!rows || !rows.length) {
+          messagesBox.appendChild(safeText('p','chat-empty','Todavía no hay mensajes. ¡Sé el primero en saludar!'));
+          return;
+        }
+        rows.forEach(row => {
+          const item = safeText('article','chat-message' + (row.is_admin ? ' admin-message' : ''),null);
+          item.appendChild(safeText('strong','',row.is_admin ? 'MG Radio Latina' : row.sender_name));
+          item.appendChild(safeText('p','',row.message));
+          messagesBox.appendChild(item);
+        });
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      }
+      async function loadApproved() {
+        const { data, error } = await db.from('chat_messages').select('id,sender_name,message,is_admin,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(100);
+        if (error) { messagesBox.replaceChildren(safeText('p','chat-empty','No se pudo conectar con el chat. Inténtalo más tarde.')); return; }
+        renderMessages(data.reverse());
+      }
+      async function loadPending() {
+        if (!adminMode) return;
+        const list = $('chat-pending-list');
+        const { data, error } = await db.from('chat_messages').select('id,sender_name,message,created_at').eq('status','approved').eq('is_admin',false).order('created_at',{ascending:false}).limit(50);
+        list.replaceChildren();
+        if (error) { list.appendChild(safeText('p','chat-admin-note','No se pudieron cargar los pendientes.')); return; }
+        if (!data.length) { list.appendChild(safeText('p','chat-admin-note','Todavía no hay mensajes de oyentes.')); return; }
+        data.forEach(row => {
+          const item = safeText('div','admin-pending-item',null);
+          item.appendChild(safeText('strong','',row.sender_name));
+          item.appendChild(safeText('p','',row.message));
+          const actions = safeText('div','admin-actions',null);
+          const del = safeText('button','delete','Eliminar'); del.type='button';
+          del.addEventListener('click',()=>removeMessage(row.id));
+          actions.append(del); item.appendChild(actions); list.appendChild(item);
+        });
+      }
+      async function moderate(id,status) {
+        const { error } = await db.from('chat_messages').update({status}).eq('id',id);
+        $('chat-admin-feedback').textContent = error ? 'No se pudo actualizar el mensaje: '+error.message : (status === 'approved' ? 'Mensaje aprobado.' : 'Mensaje rechazado.');
+        await loadPending(); await loadApproved();
+      }
+      async function removeMessage(id) {
+        if (!window.confirm('¿Eliminar definitivamente este mensaje?')) return;
+        const { error } = await db.from('chat_messages').delete().eq('id',id);
+        $('chat-admin-feedback').textContent = error ? 'No se pudo eliminar: '+error.message : 'Mensaje eliminado.';
+        await loadPending(); await loadApproved();
+      }
+      $('public-chat-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const name = $('chat-name').value.trim();
+        const message = $('chat-message').value.trim();
+        if ($('chat-website').value) return;
+        if (name.length < 2 || name.length > 30 || !message || message.length > 300) { feedback.textContent='Revisa el nombre y el mensaje (máximo 300 caracteres).'; return; }
+        const last = Number(sessionStorage.getItem('mgChatLastSend') || 0);
+        if (Date.now() - last < 20000) { feedback.textContent='Espera unos segundos antes de enviar otro mensaje.'; return; }
+        sendButton.disabled = true; feedback.textContent='Publicando mensaje…';
+        const { error } = await db.from('chat_messages').insert({sender_name:name,message,status:'approved',is_admin:false});
+        sendButton.disabled = false;
+        if (error) { feedback.textContent='No se pudo publicar el mensaje. Inténtalo de nuevo más tarde.'; }
+        else { sessionStorage.setItem('mgChatLastSend',String(Date.now())); $('chat-message').value=''; feedback.textContent='¡Mensaje publicado! Ya está visible en el chat.'; await loadApproved(); if (adminMode) await loadPending(); }
+      });
+      $('chat-login-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const out = $('chat-admin-login-feedback'); out.textContent='Comprobando acceso…';
+        const { data, error } = await db.auth.signInWithPassword({email:$('chat-admin-email').value.trim(),password:$('chat-admin-password').value});
+        if (error) { out.textContent='No se pudo iniciar sesión. Comprueba el correo y la contraseña.'; return; }
+        if (!data.user || data.user.id !== ADMIN_UID) {
+          await db.auth.signOut(); out.textContent='Esta cuenta no está autorizada para administrar el chat.'; return;
+        }
+        adminMode=true; $('chat-admin-login').hidden=true; $('chat-admin-panel').hidden=false; out.textContent='';
+        $('chat-admin-password').value=''; await loadPending();
+      });
+      $('chat-admin-logout').addEventListener('click', async () => { await db.auth.signOut(); adminMode=false; $('chat-admin-panel').hidden=true; $('chat-admin-login').hidden=false; });
+      $('chat-reply-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!adminMode) return;
+        const message=$('chat-reply-message').value.trim();
+        if (!message || message.length>300) return;
+        const button=event.currentTarget.querySelector('button'); button.disabled=true;
+        const { error }=await db.from('chat_messages').insert({sender_name:'MG Radio Latina',message,status:'approved',is_admin:true});
+        button.disabled=false;
+        $('chat-admin-feedback').textContent=error ? 'No se pudo publicar la respuesta. Revisa los permisos de INSERT para authenticated.' : 'Respuesta publicada en el chat.';
+        if (!error) { $('chat-reply-message').value=''; await loadApproved(); }
+      });
+      db.auth.getSession().then(async ({data}) => {
+        const user=data.session && data.session.user;
+        if (user && user.id===ADMIN_UID) { adminMode=true; $('chat-admin-login').hidden=true; $('chat-admin-panel').hidden=false; await loadPending(); }
+        else if (user) await db.auth.signOut();
+      });
+      db.channel('mg-radio-latina-chat').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},payload=>{
+        loadApproved();
+        if (adminMode) { clearTimeout(refreshPendingTimer); refreshPendingTimer=setTimeout(loadPending,250); }
+      }).subscribe();
+      loadApproved();
+    })();
+  </script>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
