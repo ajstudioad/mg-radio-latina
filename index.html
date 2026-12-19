@@ -730,6 +730,7 @@
     .chat-message { padding:7px 9px; border:1px solid #34465c; border-radius:10px 10px 10px 3px; background:#1b3049; overflow-wrap:anywhere; }
     .chat-message.admin-message { border-color:#9c7728; background:#26364a; }
     .chat-message strong { display:block; margin-bottom:2px; color:#ffd46b; font-size:.7rem; }
+    .chat-message time { display:block; margin:-1px 0 4px; color:#aebdce; font-size:.62rem; }
     .chat-message p { margin:0; color:#f2f5f8; font-size:.76rem; line-height:1.35; white-space:pre-wrap; }
     .chat-empty { margin:auto 0; padding:12px 6px; color:#aebaca; font-size:.73rem; text-align:center; }
     .chat-form { display:grid; grid-template-columns:minmax(0,.34fr) minmax(0,1fr) auto; align-items:center; gap:6px; margin-top:auto; padding:8px 9px; border-top:1px solid #34465c; background:#0b1729; }
@@ -747,6 +748,7 @@
     .admin-pending-list { display:grid; gap:7px; }
     .admin-pending-item { padding:8px; border:1px solid #526176; border-radius:9px; background:#1b3049; }
     .admin-pending-item strong { display:block; color:#ffd46b; font-size:.74rem; }
+    .admin-pending-item time { display:block; margin:2px 0 4px; color:#aebdce; font-size:.65rem; }
     .admin-pending-item p { margin:4px 0 8px; color:#f2f5f8; font-size:.78rem; overflow-wrap:anywhere; }
     .admin-actions { display:flex; flex-wrap:wrap; gap:6px; }
     .admin-actions button { min-height:29px; padding:5px 8px; font-size:.7rem; }
@@ -816,7 +818,7 @@
         </div>
     <section class="listener-chat" aria-labelledby="listener-chat-title">
       <div class="chat-heading"><h2 id="listener-chat-title">Chat en vivo</h2><span class="chat-live"><i></i> EN DIRECTO</span></div>
-      <p class="chat-subtitle">Envía tu saludo o solicita una canción. Los mensajes aparecen cuando la emisora los apruebe.</p>
+      <p class="chat-subtitle">Envía tu saludo o solicita una canción.</p>
       <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text"><p class="chat-empty">Conectando con el chat…</p></div>
       <form class="chat-form" id="public-chat-form">
         <input id="chat-name" name="name" type="text" minlength="2" maxlength="30" placeholder="Tu nombre" autocomplete="name" required>
@@ -940,6 +942,11 @@
         el.textContent = value == null ? '' : String(value);
         return el;
       }
+      function formatChatDate(value) {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '';
+        return new Intl.DateTimeFormat('es-ES', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:false }).format(date);
+      }
       function renderMessages(rows) {
         messagesBox.replaceChildren();
         if (!rows || !rows.length) {
@@ -949,6 +956,10 @@
         rows.forEach(row => {
           const item = safeText('article','chat-message' + (row.is_admin ? ' admin-message' : ''),null);
           item.appendChild(safeText('strong','',row.is_admin ? 'MG Radio Latina' : row.sender_name));
+          const sentAt = document.createElement('time');
+          sentAt.dateTime = row.created_at || '';
+          sentAt.textContent = formatChatDate(row.created_at);
+          item.appendChild(sentAt);
           item.appendChild(safeText('p','',row.message));
           messagesBox.appendChild(item);
         });
@@ -969,6 +980,10 @@
         data.forEach(row => {
           const item = safeText('div','admin-pending-item',null);
           item.appendChild(safeText('strong','',row.sender_name));
+          const sentAt = document.createElement('time');
+          sentAt.dateTime = row.created_at || '';
+          sentAt.textContent = formatChatDate(row.created_at);
+          item.appendChild(sentAt);
           item.appendChild(safeText('p','',row.message));
           const actions = safeText('div','admin-actions',null);
           const del = safeText('button','delete','Eliminar'); del.type='button';
