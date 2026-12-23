@@ -746,8 +746,22 @@
     body.chat-admin-access .chat-admin { display:block; }
     .chat-admin summary { color:#ffd46b; font-size:.7rem; font-weight:800; cursor:pointer; }
     .chat-admin-body { display:grid; gap:8px; padding-top:9px; }
+    /* Panel privado compacto: la lista se desplaza sin alargar la página. */
+    .chat-admin-body#chat-admin-panel {
+      max-height:440px; min-height:0; overflow:hidden;
+      grid-template-rows:auto auto auto minmax(110px,1fr) auto auto;
+    }
     .chat-admin h3 { margin:4px 0 0; color:#fff; font-size:.84rem; }
-    .admin-pending-list { display:grid; gap:7px; }
+    .admin-pending-list {
+      display:grid; align-content:start; gap:7px; min-height:0; max-height:100%;
+      overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;
+      scrollbar-color:#c99a32 #10243b; padding:2px 5px 5px 0;
+    }
+    .admin-pending-list::-webkit-scrollbar { width:7px; }
+    .admin-pending-list::-webkit-scrollbar-track { background:#10243b; border-radius:8px; }
+    .admin-pending-list::-webkit-scrollbar-thumb { background:#c99a32; border-radius:8px; }
+    #chat-reply-form { display:grid; gap:6px; }
+    #chat-reply-form textarea { min-height:58px; max-height:82px; resize:vertical; }
     .admin-pending-item { padding:8px; border:1px solid #526176; border-radius:9px; background:#1b3049; }
     .admin-pending-item strong { display:block; color:#ffd46b; font-size:.74rem; }
     .admin-pending-item time { display:block; margin:2px 0 4px; color:#aebdce; font-size:.65rem; }
@@ -769,6 +783,7 @@
       .player-now-group { grid-template-columns:minmax(0,1fr) auto; }
       .listener-chat { width:100%; border-radius:14px; }
       .chat-messages { min-height:78px; max-height:112px; }
+      .chat-admin-body#chat-admin-panel { max-height:390px; grid-template-rows:auto auto auto minmax(100px,1fr) auto auto; }
       .chat-form { grid-template-columns:minmax(0,.34fr) minmax(0,1fr) auto; }
     }
     @media(max-width:390px) {
