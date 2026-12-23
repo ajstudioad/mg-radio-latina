@@ -728,7 +728,9 @@
     .chat-subtitle { margin:0 12px 5px; color:#c4cfdd; font-size:.68rem; line-height:1.3; }
     .chat-messages { display:flex; flex-direction:column; gap:6px; min-height:92px; max-height:126px; overflow:auto; padding:5px 10px 8px; }
     .chat-message { padding:7px 9px; border:1px solid #34465c; border-radius:10px 10px 10px 3px; background:#1b3049; overflow-wrap:anywhere; }
-    .chat-message.admin-message { border-color:#9c7728; background:#26364a; }
+    .chat-message.admin-message { border-color:#c99a32; background:linear-gradient(135deg,#26364a,#24364a); }
+    .chat-message.admin-message strong { display:flex; align-items:center; gap:7px; }
+    .chat-admin-badge { display:inline-flex; align-items:center; padding:2px 6px; border:1px solid #d5ad4e; border-radius:999px; color:#ffe19a; background:#59451d; font-size:.55rem; font-weight:900; letter-spacing:.06em; line-height:1.2; }
     .chat-message strong { display:block; margin-bottom:2px; color:#ffd46b; font-size:.7rem; }
     .chat-message time { display:block; margin:-1px 0 4px; color:#aebdce; font-size:.62rem; }
     .chat-message p { margin:0; color:#f2f5f8; font-size:.76rem; line-height:1.35; white-space:pre-wrap; }
@@ -935,6 +937,17 @@
       const sendButton = $('chat-send');
       let adminMode = false;
       let refreshPendingTimer;
+      const CHAT_COOLDOWN_MS = 15000;
+      const CHAT_SESSION_KEY = 'mgLatinaChatSessionId';
+      function getChatSessionId() {
+        let id = localStorage.getItem(CHAT_SESSION_KEY);
+        if (!id || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+          id = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==='x'?r:(r&3|8)).toString(16); }));
+          localStorage.setItem(CHAT_SESSION_KEY, id);
+        }
+        return id;
+      }
+      const chatSessionId = getChatSessionId();
 
       function safeText(tag, className, value) {
         const el = document.createElement(tag);
@@ -955,7 +968,9 @@
         }
         rows.forEach(row => {
           const item = safeText('article','chat-message' + (row.is_admin ? ' admin-message' : ''),null);
-          item.appendChild(safeText('strong','',row.is_admin ? 'MG Radio Latina' : row.sender_name));
+          const author = safeText('strong','',row.is_admin ? 'MG Radio Latina' : row.sender_name);
+          if (row.is_admin) author.appendChild(safeText('span','chat-admin-badge','EMISORA'));
+          item.appendChild(author);
           const sentAt = document.createElement('time');
           sentAt.dateTime = row.created_at || '';
           sentAt.textContent = formatChatDate(row.created_at);
@@ -1008,13 +1023,18 @@
         const message = $('chat-message').value.trim();
         if ($('chat-website').value) return;
         if (name.length < 2 || name.length > 30 || !message || message.length > 300) { feedback.textContent='Revisa el nombre y el mensaje (máximo 300 caracteres).'; return; }
-        const last = Number(sessionStorage.getItem('mgChatLastSend') || 0);
-        if (Date.now() - last < 20000) { feedback.textContent='Espera unos segundos antes de enviar otro mensaje.'; return; }
-        sendButton.disabled = true; feedback.textContent='Publicando mensaje…';
-        const { error } = await db.from('chat_messages').insert({sender_name:name,message,status:'approved',is_admin:false});
+        const last = Number(localStorage.getItem('mgChatLastSend') || 0);
+        const remaining = CHAT_COOLDOWN_MS - (Date.now() - last);
+        if (remaining > 0) { feedback.textContent='Espera ' + Math.ceil(remaining / 1000) + ' segundos antes de enviar otro mensaje.'; return; }
+        sendButton.disabled = true; feedback.textContent='Revisando y enviando mensaje…';
+        const { error } = await db.from('chat_messages').insert({sender_name:name,message,status:'approved',is_admin:false,session_id:chatSessionId});
         sendButton.disabled = false;
-        if (error) { feedback.textContent='No se pudo publicar el mensaje. Inténtalo de nuevo más tarde.'; }
-        else { sessionStorage.setItem('mgChatLastSend',String(Date.now())); $('chat-message').value=''; feedback.textContent='¡Mensaje publicado! Ya está visible en el chat.'; await loadApproved(); if (adminMode) await loadPending(); }
+        if (error) {
+          const detail = String(error.message || '');
+          if (/espera|15 segundos|frecuencia/i.test(detail)) feedback.textContent='Espera 15 segundos entre mensajes antes de volver a escribir.';
+          else if (/palabras no permitidas|contenido|moderaci/i.test(detail)) feedback.textContent='Ese mensaje contiene palabras no permitidas. Revísalo e inténtalo de nuevo.';
+          else feedback.textContent='No se pudo publicar el mensaje. Inténtalo de nuevo más tarde.';
+        } else { localStorage.setItem('mgChatLastSend',String(Date.now())); $('chat-message').value=''; feedback.textContent='¡Mensaje publicado! Ya está visible en el chat.'; await loadApproved(); if (adminMode) await loadPending(); }
       });
       $('chat-login-form').addEventListener('submit', async event => {
         event.preventDefault();
